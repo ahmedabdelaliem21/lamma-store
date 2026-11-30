@@ -160,6 +160,7 @@ async function sendOrder(){
       .single();
 
     if(error) throw error;
+    if(!orderData || !orderData.id) throw new Error("تم إرسال الطلب لكن لم يتم استلام رقم الطلب.");
 
     let message="طلب جديد من متجر LAMMA ❤️\n";
     message+="رقم الطلب: "+orderData.id+"\n";
@@ -174,19 +175,15 @@ async function sendOrder(){
 
     message+="الإجمالي: "+total+" جنيه";
 
-    const whatsappLink=
-      "https://wa.me/"+whatsappNumber+
-      "?text="+encodeURIComponent(message);
+    const whatsappLink="https://api.whatsapp.com/send?phone="+
+      whatsappNumber+"&text="+encodeURIComponent(message);
 
-    cart=[];
-    showCart();
+    // نترك السلة وبيانات العميل كما هي إلى أن يفتح رابط واتساب.
+    button.disabled=false;
+    button.textContent="إرسال الطلب على واتساب";
 
-    ["customerName","customerPhone","customerAddress"].forEach(id=>{
-      document.getElementById(id).value="";
-    });
-
-    // فتح واتساب في نفس الصفحة لتجنب منع النوافذ المنبثقة على الموبايل
-    window.location.href=whatsappLink;
+    // الانتقال في نفس الصفحة لتفادي منع النوافذ المنبثقة بعد انتظار قاعدة البيانات.
+    window.location.assign(whatsappLink);
 
   }catch(error){
     alert("تعذر تسجيل الطلب: "+(error.message||"حدث خطأ غير معروف"));
