@@ -30,7 +30,7 @@ footer{background:var(--black);color:white;text-align:center;padding:30px 15px;m
 <body>
 <header><div class="logo-mark">L</div><h1 class="logo-name">LAMMA</h1><p class="logo-ar">لَمّة</p><p class="logo-tag">هدايا بتجمعنا</p></header>
 <nav>
-<a href="#home">الرئيسية</a><a href="#categories">الأقسام</a><a href="#products">منتجاتنا</a><a href="#moments">LAMMA MOMENTS</a><a href="#buildBox">كوّن بوكسك</a><a href="#custom">صمّم هديتك</a><a href="#cart">السلة 🛍️</a><a href="#track">تتبع طلبك</a><a href="#about">عن لَمّة</a>
+<a href="#home">الرئيسية</a><a href="#categories">الأقسام</a><a href="#products">منتجاتنا</a><a href="#buildBox">كوّن بوكسك</a><a href="#custom">صمّم هديتك</a><a href="#cart">السلة 🛍️</a><a href="#track">تتبع طلبك</a><a href="#about">عن لَمّة</a>
 </nav>
 <main class="container">
 <div class="hero" id="home"><span class="eyebrow">LAMMA • SPECIAL GIFTS</span><h2>كل هدية وراها حكاية</h2><p>اختار هديتك، أو صمّم حاجة مخصوص تخلي لحظتك متتنسيش</p><a class="gold-button" href="#products">اكتشف هدايانا</a></div>
@@ -43,9 +43,7 @@ footer{background:var(--black);color:white;text-align:center;padding:30px 15px;m
 <div class="inline-actions"><input id="searchInput" type="search" placeholder="ابحث عن منتج أو قسم..." aria-label="بحث المنتجات"><button type="button" class="light-button" onclick="clearSearch()">مسح البحث</button></div>
 <div id="productsList" class="products">جاري تحميل المنتجات...</div></section>
 
-<section id="moments"><div class="section-title"><h2>LAMMA MOMENTS</h2><div class="section-line"></div><p class="section-intro">اختار المناسبة أو الإحساس، وإحنا نساعدك تلاقي الهدية المناسبة</p></div><div class="category-list">
-<div class="category" onclick="momentSearch('بحبك')">❤️ بحبك</div><div class="category" onclick="momentSearch('وحشتني')">🥹 وحشتني</div><div class="category" onclick="momentSearch('آسف')">🤍 آسف</div><div class="category" onclick="momentSearch('مبروك')">🎉 مبروك</div><div class="category" onclick="momentSearch('عيد ميلاد')">🎂 عيد ميلاد</div><div class="category" onclick="momentSearch('من غير مناسبة')">✨ من غير مناسبة</div>
-</div></section>
+
 
 <section id="buildBox" class="panel"><div class="section-title"><h2>كوّن بوكس هديتك بنفسك 🎁</h2><div class="section-line"></div><p class="section-intro">اختار المنتجات اللي تحبها، وابعتلنا طلبك. هنراجع التفاصيل ونتواصل معاك بالسعر النهائي.</p></div>
 <div id="boxProducts" class="products">جاري تحميل المنتجات...</div>
@@ -88,8 +86,11 @@ function money(n){return Number(n||0).toLocaleString("ar-EG")+" جنيه"}
 function selectCategory(c){activeCategory=c;document.querySelectorAll("#categoryList .category").forEach(e=>e.classList.toggle("active",e.dataset.category===c));document.getElementById("productsHeading").textContent=c||"منتجاتنا";showProducts()}
 document.querySelectorAll("#categoryList .category").forEach(e=>e.addEventListener("click",()=>selectCategory(e.dataset.category)));
 document.getElementById("searchInput").addEventListener("input",showProducts);
-function clearSearch(){document.getElementById("searchInput").value="";showProducts()}
-function momentSearch(term){document.getElementById("searchInput").value=term;activeCategory="";document.querySelectorAll("#categoryList .category").forEach(e=>e.classList.toggle("active",e.dataset.category===""));showProducts();document.getElementById("products").scrollIntoView({behavior:"smooth"})}
+function clearSearch(){
+  document.getElementById("searchInput").value="";
+  showProducts();
+}
+
 async function loadProducts(){const a=document.getElementById("productsList");const {data,error}=await db.from("products").select("*").order("created_at",{ascending:false});if(error){a.textContent="تعذر تحميل المنتجات. راجع اتصال قاعدة البيانات.";return}products=data||[];showProducts();showBoxProducts();renderRecent();if(isAdminPage)showAdminProducts()}
 function productCard(p){const fav=readStore("lamma_favorites",[]).includes(String(p.id));return `<article class="card">${p.image_url?`<img src="${esc(p.image_url)}" alt="${esc(p.name)}" loading="lazy">`:""}<h3>${esc(p.name)}</h3><p>${esc(p.description||"")}</p><p class="price">${money(p.price)}</p><div class="card-actions"><button onclick="addCart(${Number(p.id)})">أضف للسلة</button><button class="light-button" onclick="toggleFavorite(${Number(p.id)})">${fav?"♥":"♡"} المفضلة</button><button class="light-button" onclick="addToBox(${Number(p.id)})">أضف للبوكس</button></div></article>`}
 function showProducts(){const q=document.getElementById("searchInput").value.trim().toLowerCase();const visible=products.filter(p=>(!activeCategory||(p.category||"").trim()===activeCategory)&&(!q||[p.name,p.description,p.category].join(" ").toLowerCase().includes(q)));document.getElementById("productsList").innerHTML=visible.length?visible.map(productCard).join(""):"<p>لا توجد منتجات مطابقة لبحثك حاليًا ❤️</p>"}
