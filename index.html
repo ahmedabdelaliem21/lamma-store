@@ -100,7 +100,7 @@ nav{gap:13px}
 <p id="message" class="small"></p>
 </section>
 </div>
-<footer><strong>LAMMA | لَمّة</strong><p>هدايا بتجمعنا ❤️</p><p>للطلب والاستفسار: 01140842440</p><p>التوصيل متاح في 6 أكتوبر والشيخ زايد</p></footer>
+<footer><strong>LAMMA | لَمّة</strong><p>هدايا بتجمعنا ❤️</p><p>للطلب والاستفسار: 01140842440</p></footer>
 <script>
 const SUPABASE_URL="https://jpkzknawowduigcptlbs.supabase.co";
 const SUPABASE_KEY="sb_publishable_fsa2JwwB2E1S-aRZ1uQcqw_IkT-Rt6H";
@@ -146,7 +146,8 @@ async function sendOrder(){
   button.textContent="جاري تسجيل الطلب...";
 
   try{
-    const {data:orderData,error}=await db
+    // نسجل الطلب دون طلب قراءة الصف أو إرجاع رقم الطلب؛ صلاحية الزائر الحالية تسمح بالإضافة فقط.
+    const {error}=await db
       .from("orders")
       .insert({
         customer_name:name,
@@ -155,15 +156,11 @@ async function sendOrder(){
         items:orderItems,
         total:total,
         status:"جديد"
-      })
-      .select("id")
-      .single();
+      });
 
     if(error) throw error;
-    if(!orderData || !orderData.id) throw new Error("تم إرسال الطلب لكن لم يتم استلام رقم الطلب.");
 
     let message="طلب جديد من متجر LAMMA ❤️\n";
-    message+="رقم الطلب: "+orderData.id+"\n";
     message+="الاسم: "+name+"\n";
     message+="التليفون: "+phone+"\n";
     message+="العنوان: "+address+"\n";
@@ -178,14 +175,12 @@ async function sendOrder(){
     const whatsappLink="https://api.whatsapp.com/send?phone="+
       whatsappNumber+"&text="+encodeURIComponent(message);
 
-    // نترك السلة وبيانات العميل كما هي إلى أن يفتح رابط واتساب.
     button.disabled=false;
     button.textContent="إرسال الطلب على واتساب";
-
-    // الانتقال في نفس الصفحة لتفادي منع النوافذ المنبثقة بعد انتظار قاعدة البيانات.
     window.location.assign(whatsappLink);
 
   }catch(error){
+    console.error("LAMMA order error:",error);
     alert("تعذر تسجيل الطلب: "+(error.message||"حدث خطأ غير معروف"));
     button.disabled=false;
     button.textContent="إرسال الطلب على واتساب";
