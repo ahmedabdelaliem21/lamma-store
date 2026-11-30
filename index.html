@@ -1,33 +1,104 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>LAMMA | لَمّة</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f8f3eb;color:#38291f;line-height:1.7}
-header{background:linear-gradient(135deg,#241910,#60452f);color:#fff;text-align:center;padding:38px 15px}header h1{font-size:44px;letter-spacing:6px;margin:0;color:#e8c98e}header p{color:#f4e7d2;font-size:16px}
-nav{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;padding:17px 10px;background:#fffaf2;box-shadow:0 3px 12px #0000000d}nav a{color:#60452f;text-decoration:none;font-weight:bold}
-.container{max-width:1150px;margin:auto;padding:22px}.hero{text-align:center;padding:65px 15px;background:linear-gradient(135deg,#eee0ca,#fffaf2);border-radius:22px;margin:20px 0 35px}.hero h2{font-size:32px;color:#60452f}.hero p,.section-intro{color:#80664e;font-size:17px;text-align:center}
-.category-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:22px 0 35px}.category{background:#fff;border:1px solid #eadcc8;border-radius:15px;padding:18px 10px;text-align:center;color:#60452f;font-weight:bold;cursor:pointer;transition:.2s}.category:hover{transform:translateY(-3px)}.category.active{background:#60452f;color:#fff;border-color:#60452f}
-section h2{color:#60452f}button,select{background:#765333;color:white;border:0;padding:12px 20px;border-radius:10px;cursor:pointer;margin:5px;font-size:15px}button:hover{background:#a17a4c}button:disabled{opacity:.6;cursor:not-allowed}
-input,textarea{width:100%;padding:13px;margin:8px 0;border:1px solid #e1d4c2;border-radius:10px;font-size:15px;background:#fffdf9}textarea{min-height:90px}
-.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px;margin:20px 0}.card{background:white;border-radius:18px;overflow:hidden;box-shadow:0 5px 20px #49351b12;padding-bottom:18px}.card img{width:100%;height:240px;object-fit:cover;background:#eee}.card h3,.card p{margin:10px 16px}.price{font-weight:bold;color:#98703e;font-size:19px}
-.panel{background:#fff;padding:24px;border-radius:18px;margin:28px 0;box-shadow:0 4px 18px #49351b0d}.hidden{display:none}#admin{display:none}footer{background:#241910;color:white;text-align:center;padding:30px;margin-top:45px}.small{font-size:13px;color:#777}hr{border:0;border-top:1px solid #eee3d5;margin:22px 0}
-.admin-item,.order-item{padding:16px;border:1px solid #eee3d5;background:#fffdf9;margin:10px 0;border-radius:12px}.order-item p{margin:7px 0;line-height:1.7}.status-select{background:#fff;color:#38291f;border:1px solid #d8cfc4}.delete-order{background:#a83232!important;color:#fff!important;margin-top:12px}
-@media(max-width:600px){header h1{font-size:36px}.hero{padding:42px 12px}.hero h2{font-size:25px}.container{padding:14px}nav{gap:13px}}
-</style></head><body>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f8f3eb;color:#38291f;line-height:1.7}
+header{background:linear-gradient(135deg,#241910,#60452f);color:#fff;text-align:center;padding:38px 15px}
+header h1{font-size:44px;letter-spacing:6px;margin:0;color:#e8c98e}
+header p{color:#f4e7d2;font-size:16px}
+nav{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;padding:17px 10px;background:#fffaf2;box-shadow:0 3px 12px #0000000d}
+nav a{color:#60452f;text-decoration:none;font-weight:bold}
+.container{max-width:1150px;margin:auto;padding:22px}
+.hero{text-align:center;padding:65px 15px;background:linear-gradient(135deg,#eee0ca,#fffaf2);border-radius:22px;margin:20px 0 35px}
+.hero h2{font-size:32px;color:#60452f}
+.hero p,.section-intro{color:#80664e;font-size:17px;text-align:center}
+.category-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:22px 0 35px}
+.category{background:#fff;border:1px solid #eadcc8;border-radius:15px;padding:18px 10px;text-align:center;color:#60452f;font-weight:bold;cursor:pointer;transition:.2s}
+.category:hover{transform:translateY(-3px)}
+.category.active{background:#60452f;color:#fff;border-color:#60452f}
+section h2{color:#60452f}
+button,select{background:#765333;color:white;border:0;padding:12px 20px;border-radius:10px;cursor:pointer;margin:5px;font-size:15px}
+button:hover{background:#a17a4c}
+button:disabled{opacity:.6;cursor:not-allowed}
+input,textarea{width:100%;padding:13px;margin:8px 0;border:1px solid #e1d4c2;border-radius:10px;font-size:15px;background:#fffdf9}
+textarea{min-height:90px}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px;margin:20px 0}
+.card{background:white;border-radius:18px;overflow:hidden;box-shadow:0 5px 20px #49351b12;padding-bottom:18px}
+.card img{width:100%;height:240px;object-fit:cover;background:#eee}
+.card h3,.card p{margin:10px 16px}
+.price{font-weight:bold;color:#98703e;font-size:19px}
+.panel{background:#fff;padding:24px;border-radius:18px;margin:28px 0;box-shadow:0 4px 18px #49351b0d}
+.hidden{display:none}
+#admin{display:none}
+body.admin-mode #admin{display:block}
+footer{background:#241910;color:white;text-align:center;padding:30px;margin-top:45px}
+.small{font-size:13px;color:#777}
+hr{border:0;border-top:1px solid #eee3d5;margin:22px 0}
+.admin-item,.order-item{padding:16px;border:1px solid #eee3d5;background:#fffdf9;margin:10px 0;border-radius:12px}
+.order-item p{margin:7px 0;line-height:1.7}
+.status-select{background:#fff;color:#38291f;border:1px solid #d8cfc4}
+.delete-order{background:#a83232!important;color:#fff!important;margin-top:12px}
+@media(max-width:600px){
+header h1{font-size:36px}
+.hero{padding:42px 12px}
+.hero h2{font-size:25px}
+.container{padding:14px}
+nav{gap:13px}
+}
+</style>
+</head>
+<body>
 <header><h1>LAMMA</h1><p>لَمّة — هدايا بتجمعنا ❤️</p></header>
 <nav><a href="#products">منتجاتنا</a><a href="#cart">سلة المشتريات</a><a href="#about">عن لَمّة</a></nav>
 <div class="container">
 <div class="hero"><h2>كل هدية وراها حكاية ❤️</h2><p>اختار هديتك وخلي مناسبتك أحلى مع لَمّة</p></div>
-<section aria-label="أقسام المتجر"><h2>تسوّق حسب القسم</h2><p class="section-intro">اضغط على القسم لعرض منتجاته فقط</p><div class="category-list" id="categoryList">
-<div class="category active" data-category="">عرض كل المنتجات</div><div class="category" data-category="بوكسات هدايا">🎁 بوكسات هدايا</div><div class="category" data-category="بوكسات رمضان">🌙 بوكسات رمضان</div><div class="category" data-category="فوانيس وديكورات">🏮 فوانيس وديكورات</div><div class="category" data-category="هدايا مميزة">✨ هدايا مميزة</div><div class="category" data-category="بوكسات أعياد ميلاد">🎂 بوكسات أعياد ميلاد</div><div class="category" data-category="بوكسات خطوبة">💍 بوكسات خطوبة</div></div></section>
+<section aria-label="أقسام المتجر">
+<h2>تسوّق حسب القسم</h2><p class="section-intro">اضغط على القسم لعرض منتجاته فقط</p>
+<div class="category-list" id="categoryList">
+<div class="category active" data-category="">عرض كل المنتجات</div>
+<div class="category" data-category="بوكسات هدايا">🎁 بوكسات هدايا</div>
+<div class="category" data-category="بوكسات رمضان">🌙 بوكسات رمضان</div>
+<div class="category" data-category="فوانيس وديكورات">🏮 فوانيس وديكورات</div>
+<div class="category" data-category="هدايا مميزة">✨ هدايا مميزة</div>
+<div class="category" data-category="بوكسات أعياد ميلاد">🎂 بوكسات أعياد ميلاد</div>
+<div class="category" data-category="بوكسات خطوبة">💍 بوكسات خطوبة</div>
+</div>
+</section>
 <section id="products"><h2 id="productsHeading">منتجاتنا</h2><div id="productsList" class="products">جاري تحميل المنتجات...</div></section>
-<section id="cart" class="panel"><h2>سلة مشترياتك 🛍️</h2><div id="cartItems">السلة فارغة</div><h3 id="total">الإجمالي: 0 جنيه</h3><hr><h3>بيانات التوصيل</h3><input id="customerName" placeholder="اسمك"><input id="customerPhone" type="tel" placeholder="رقم تليفونك"><textarea id="customerAddress" placeholder="عنوان التوصيل بالتفصيل"></textarea><button id="sendOrderButton" onclick="sendOrder()">إرسال الطلب على واتساب</button></section>
+<section id="cart" class="panel">
+<h2>سلة مشترياتك 🛍️</h2><div id="cartItems">السلة فارغة</div><h3 id="total">الإجمالي: 0 جنيه</h3><hr>
+<h3>بيانات التوصيل</h3>
+<input id="customerName" placeholder="اسمك">
+<input id="customerPhone" type="tel" placeholder="رقم تليفونك">
+<textarea id="customerAddress" placeholder="عنوان التوصيل بالتفصيل"></textarea>
+<button id="sendOrderButton" onclick="sendOrder()">إرسال الطلب على واتساب</button>
+</section>
 <section id="about" class="panel"><h2>عن لَمّة</h2><p>في لَمّة بنهتم بالتفاصيل الصغيرة اللي بتخلي الهدية ذكرى جميلة. بنجهزلك بوكسات وهدايا مميزة بحب.</p></section>
-<section id="admin" class="panel"><h2>إدارة المتجر 🔐</h2><div id="loginArea"><p>تسجيل دخول صاحب المتجر</p><input id="email" type="email" placeholder="البريد الإلكتروني"><input id="password" type="password" placeholder="كلمة المرور"><button onclick="login()">تسجيل الدخول</button></div>
-<div id="adminArea" class="hidden"><h3 id="formTitle">إضافة منتج جديد</h3><input id="productName" placeholder="اسم المنتج"><input id="productPrice" type="number" min="0" placeholder="السعر بالجنيه"><label for="productCategory">القسم</label><select id="productCategory"><option value="">اختر القسم</option><option>بوكسات هدايا</option><option>بوكسات رمضان</option><option>فوانيس وديكورات</option><option>هدايا مميزة</option><option>بوكسات أعياد ميلاد</option><option>بوكسات خطوبة</option></select><textarea id="productDescription" placeholder="وصف المنتج"></textarea><label>صورة المنتج</label><input id="productImage" type="file" accept="image/*"><button onclick="saveProduct()">حفظ المنتج</button><button id="cancelEdit" class="hidden" onclick="resetForm()">إلغاء التعديل</button><hr><h3>منتجات المتجر — تعديل أو حذف</h3><div id="adminProducts"></div><hr><h3>طلبات العملاء 📦</h3><button onclick="loadOrders()">تحديث الطلبات</button><div id="ordersList">اضغط تحديث الطلبات لعرض الطلبات.</div><button onclick="logout()">تسجيل خروج</button></div><p id="message" class="small"></p></section>
+<section id="admin" class="panel">
+<h2>إدارة المتجر 🔐</h2>
+<div id="loginArea"><p>تسجيل دخول صاحب المتجر</p><input id="email" type="email" placeholder="البريد الإلكتروني"><input id="password" type="password" placeholder="كلمة المرور"><button onclick="login()">تسجيل الدخول</button></div>
+<div id="adminArea" class="hidden">
+<h3 id="formTitle">إضافة منتج جديد</h3>
+<input id="productName" placeholder="اسم المنتج">
+<input id="productPrice" type="number" min="0" placeholder="السعر بالجنيه">
+<label for="productCategory">القسم</label>
+<select id="productCategory">
+<option value="">اختر القسم</option><option>بوكسات هدايا</option><option>بوكسات رمضان</option><option>فوانيس وديكورات</option><option>هدايا مميزة</option><option>بوكسات أعياد ميلاد</option><option>بوكسات خطوبة</option>
+</select>
+<textarea id="productDescription" placeholder="وصف المنتج"></textarea>
+<label>صورة المنتج</label><input id="productImage" type="file" accept="image/*">
+<button onclick="saveProduct()">حفظ المنتج</button><button id="cancelEdit" class="hidden" onclick="resetForm()">إلغاء التعديل</button>
+<hr><h3>منتجات المتجر — تعديل أو حذف</h3><div id="adminProducts"></div>
+<hr><h3>طلبات العملاء 📦</h3><button onclick="loadOrders()">تحديث الطلبات</button><div id="ordersList">اضغط تحديث الطلبات لعرض الطلبات.</div>
+<button onclick="logout()">تسجيل خروج</button>
+</div>
+<p id="message" class="small"></p>
+</section>
 </div>
 <footer><strong>LAMMA | لَمّة</strong><p>هدايا بتجمعنا ❤️</p><p>للطلب والاستفسار: 01140842440</p><p>التوصيل متاح في 6 أكتوبر والشيخ زايد</p></footer>
 <script>
@@ -36,7 +107,7 @@ const SUPABASE_KEY="sb_publishable_fsa2JwwB2E1S-aRZ1uQcqw_IkT-Rt6H";
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const whatsappNumber="201140842440";
 const isAdminPage=new URLSearchParams(window.location.search).get("admin")==="1";
-if(isAdminPage)document.getElementById("admin").style.display="block";
+if(isAdminPage)document.body.classList.add("admin-mode");
 let products=[],cart=[],editingId=null,activeCategory="";
 function msg(t){document.getElementById("message").textContent=t}
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
@@ -60,4 +131,6 @@ function resetForm(){editingId=null;["productName","productPrice","productCatego
 async function deleteProduct(id){if(!confirm("متأكد إنك عايز تحذف المنتج؟"))return;const {error}=await db.from("products").delete().eq("id",id);if(error){msg("تعذر حذف المنتج: "+error.message);return}msg("تم حذف المنتج");await loadProducts()}
 async function checkSession(){const {data}=await db.auth.getSession();if(data.session&&isAdminPage){document.getElementById("loginArea").classList.add("hidden");document.getElementById("adminArea").classList.remove("hidden");showAdminProducts();loadOrders()}}
 loadProducts();checkSession();
-</script></body></html>
+</script>
+</body>
+</html>
