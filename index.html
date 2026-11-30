@@ -40,6 +40,7 @@ hr{border:0;border-top:1px solid #eee3d5;margin:22px 0}
 .admin-item,.order-item{padding:16px;border:1px solid #eee3d5;background:#fffdf9;margin:10px 0;border-radius:12px}
 .order-item p{margin:7px 0;line-height:1.7}
 .status-select{background:#fff;color:#38291f;border:1px solid #d8cfc4}
+.delete-order{background:#a83232!important;color:#fff!important;margin-top:12px}
 @media(max-width:600px){header h1{font-size:36px}.hero{padding:42px 12px}.hero h2{font-size:25px}.container{padding:14px}nav{gap:13px}}
 </style>
 </head>
@@ -226,7 +227,16 @@ async function loadOrders(){
  <label>حالة الطلب:</label>
  <select class="status-select" onchange="updateOrderStatus(${Number(o.id)},this.value)">
  ${["جديد","قيد التجهيز","تم الشحن","تم التسليم"].map(s=>`<option value="${s}" ${o.status===s?"selected":""}>${s}</option>`).join("")}
- </select></div>`).join("");
+ </select>
+ <button class="delete-order" onclick="deleteOrder(${Number(o.id)})">حذف الطلب</button>
+ </div>`).join("");
+}
+async function deleteOrder(id){
+ if(!confirm("متأكد إنك عايز تحذف الطلب رقم #"+id+"؟ لا يمكن التراجع عن الحذف."))return;
+ const {error}=await db.from("orders").delete().eq("id",id);
+ if(error){alert("تعذر حذف الطلب: "+error.message);return;}
+ msg("تم حذف الطلب رقم #"+id);
+ await loadOrders();
 }
 async function updateOrderStatus(id,status){
  const {error}=await db.from("orders").update({status}).eq("id",id);
