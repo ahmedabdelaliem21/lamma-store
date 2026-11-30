@@ -118,7 +118,83 @@ function showProducts(){const area=document.getElementById("productsList");const
 function addCart(id){const p=products.find(x=>Number(x.id)===id);if(p){cart.push(p);showCart();alert("تمت إضافة المنتج للسلة ❤️")}}
 function removeCart(i){cart.splice(i,1);showCart()}
 function showCart(){const area=document.getElementById("cartItems");area.innerHTML=cart.length?cart.map((p,i)=>`<p>${esc(p.name)} - ${Number(p.price)} جنيه <button onclick="removeCart(${i})">حذف</button></p>`).join(""):"السلة فارغة";const total=cart.reduce((s,p)=>s+Number(p.price),0);document.getElementById("total").textContent="الإجمالي: "+total.toLocaleString("ar-EG")+" جنيه"}
-async function sendOrder(){if(!cart.length){alert("السلة فارغة");return}const name=document.getElementById("customerName").value.trim(),phone=document.getElementById("customerPhone").value.trim(),address=document.getElementById("customerAddress").value.trim();if(!name||!phone||!address){alert("اكتب اسمك ورقمك وعنوانك");return}const total=cart.reduce((s,p)=>s+Number(p.price),0),orderItems=cart.map(p=>({id:p.id,name:p.name,price:Number(p.price)})),button=document.getElementById("sendOrderButton");button.disabled=true;button.textContent="جاري تسجيل الطلب...";const {data:orderData,error}=await db.from("orders").insert({customer_name:name,customer_phone:phone,customer_address:address,items:orderItems,total,status:"جديد"}).select("id").single();button.disabled=false;button.textContent="إرسال الطلب على واتساب";if(error){alert("لم نتمكن من تسجيل الطلب. حاول مرة أخرى. التفاصيل: "+error.message);return}let message="طلب جديد من متجر LAMMA ❤️\nرقم الطلب: "+orderData.id+"\n";message+="الاسم: "+name+"\nالتليفون: "+phone+"\nالعنوان: "+address+"\nالمنتجات:\n";orderItems.forEach(p=>message+="- "+p.name+" : "+p.price+" جنيه\n");message+="الإجمالي: "+total+" جنيه";cart=[];showCart();["customerName","customerPhone","customerAddress"].forEach(id=>document.getElementById(id).value="");window.open("https://wa.me/"+whatsappNumber+"?text="+encodeURIComponent(message),"_blank");alert("تم تسجيل طلبك بنجاح ❤️")}
+
+async function sendOrder(){
+  if(!cart.length){
+    alert("السلة فارغة");
+    return;
+  }
+
+  const name=document.getElementById("customerName").value.trim();
+  const phone=document.getElementById("customerPhone").value.trim();
+  const address=document.getElementById("customerAddress").value.trim();
+
+  if(!name||!phone||!address){
+    alert("اكتب اسمك ورقمك وعنوانك");
+    return;
+  }
+
+  const total=cart.reduce((s,p)=>s+Number(p.price),0);
+  const orderItems=cart.map(p=>({
+    id:p.id,
+    name:p.name,
+    price:Number(p.price)
+  }));
+
+  const button=document.getElementById("sendOrderButton");
+  button.disabled=true;
+  button.textContent="جاري تسجيل الطلب...";
+
+  try{
+    const {data:orderData,error}=await db
+      .from("orders")
+      .insert({
+        customer_name:name,
+        customer_phone:phone,
+        customer_address:address,
+        items:orderItems,
+        total:total,
+        status:"جديد"
+      })
+      .select("id")
+      .single();
+
+    if(error) throw error;
+
+    let message="طلب جديد من متجر LAMMA ❤️\n";
+    message+="رقم الطلب: "+orderData.id+"\n";
+    message+="الاسم: "+name+"\n";
+    message+="التليفون: "+phone+"\n";
+    message+="العنوان: "+address+"\n";
+    message+="المنتجات:\n";
+
+    orderItems.forEach(p=>{
+      message+="- "+p.name+" : "+p.price+" جنيه\n";
+    });
+
+    message+="الإجمالي: "+total+" جنيه";
+
+    const whatsappLink=
+      "https://wa.me/"+whatsappNumber+
+      "?text="+encodeURIComponent(message);
+
+    cart=[];
+    showCart();
+
+    ["customerName","customerPhone","customerAddress"].forEach(id=>{
+      document.getElementById(id).value="";
+    });
+
+    // فتح واتساب في نفس الصفحة لتجنب منع النوافذ المنبثقة على الموبايل
+    window.location.href=whatsappLink;
+
+  }catch(error){
+    alert("تعذر تسجيل الطلب: "+(error.message||"حدث خطأ غير معروف"));
+    button.disabled=false;
+    button.textContent="إرسال الطلب على واتساب";
+  }
+}
+
 async function login(){const email=document.getElementById("email").value.trim(),password=document.getElementById("password").value;const {error}=await db.auth.signInWithPassword({email,password});if(error){msg("فشل تسجيل الدخول: "+error.message);return}document.getElementById("loginArea").classList.add("hidden");document.getElementById("adminArea").classList.remove("hidden");msg("تم تسجيل الدخول بنجاح");showAdminProducts();loadOrders()}
 async function logout(){await db.auth.signOut();document.getElementById("loginArea").classList.remove("hidden");document.getElementById("adminArea").classList.add("hidden");resetForm();msg("تم تسجيل الخروج")}
 async function loadOrders(){const area=document.getElementById("ordersList");area.textContent="جاري تحميل الطلبات...";const {data,error}=await db.from("orders").select("*").order("created_at",{ascending:false});if(error){area.textContent="تعذر تحميل الطلبات: "+error.message;return}if(!data||!data.length){area.innerHTML="<p>لا توجد طلبات حتى الآن.</p>";return}area.innerHTML=data.map(o=>`<div class="order-item"><strong>طلب رقم #${esc(o.id)}</strong><p>العميل: ${esc(o.customer_name)} — ${esc(o.customer_phone)}</p><p>العنوان: ${esc(o.customer_address)}</p><p>المنتجات: ${(Array.isArray(o.items)?o.items:[]).map(i=>esc(i.name)+" ("+Number(i.price)+" جنيه)").join("، ")}</p><p><strong>الإجمالي: ${Number(o.total).toLocaleString("ar-EG")} جنيه</strong></p><p>تاريخ الطلب: ${new Date(o.created_at).toLocaleString("ar-EG")}</p><label>حالة الطلب:</label><select class="status-select" onchange="updateOrderStatus(${Number(o.id)},this.value)">${["جديد","قيد التجهيز","تم الشحن","تم التسليم"].map(s=>`<option value="${s}" ${o.status===s?"selected":""}>${s}</option>`).join("")}</select><button class="delete-order" onclick="deleteOrder(${Number(o.id)})">حذف الطلب</button></div>`).join("")}
@@ -134,3 +210,4 @@ loadProducts();checkSession();
 </script>
 </body>
   </html>
+  
