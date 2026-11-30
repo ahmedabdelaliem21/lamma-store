@@ -122,20 +122,193 @@ function showCart(){
  const total=cart.reduce((s,p)=>s+Number(p.price),0);
  document.getElementById("total").textContent="الإجمالي: "+total.toLocaleString("ar-EG")+" جنيه";
 }
+
 async function sendOrder(){
  if(!cart.length){alert("السلة فارغة");return;}
- const name=document.getElementById("customerName").value.trim(),phone=document.getElementById("customerPhone").value.trim(),address=document.getElementById("customerAddress").value.trim();
- if(!name||!phone||!address){alert("اكتب اسمك ورقمك وعنوانك");return;}
- const total=cart.reduce((s,p)=>s+Number(p.price),0),orderItems=cart.map(p=>({id:p.id,name:p.name,price:Number(p.price)}));
- const button=document.getElementById("sendOrderButton");button.disabled=true;button.textContent="جاري تسجيل الطلب...";
- const {data:orderData,error}=await db.from("orders").insert({customer_name:name,customer_phone:phone,customer_address:address,items:orderItems,total,status:"جديد"}).select("id").single();
- button.disabled=false;button.textContent="إرسال الطلب على واتساب";
- if(error){alert("لم نتمكن من تسجيل الطلب. حاول مرة أخرى. "+error.message);return;}
- let text="طلب جديد من متجر LAMMA ❤️\nرقم الطلب: "+orderData.id+"\nالاسم: "+name+"\nالتليفون: "+phone+"\nالعنوان: "+address+"\nالمنتجات:\n";
- orderItems.forEach(p=>text+="- "+p.name+" : "+p.price+" جنيه\n");text+="الإجمالي: "+total+" جنيه";
- window.open("https://wa.me/"+whatsappNumber+"?text="+encodeURIComponent(text),"_blank");
- cart=[];showCart();["customerName","customerPhone","customerAddress"].forEach(id=>document.getElementById(id).value="");alert("تم تسجيل طلبك بنجاح ❤️");
+
+ const name=document.getElementById("customerName").value.trim();
+ const phone=document.getElementById("customerPhone").value.trim();
+ const address=document.getElementById("customerAddress").value.trim();
+
+ if(!name||!phone||!address){
+  alert("اكتب اسمك ورقمك وعنوانك");
+  return;
+ }
+
+ const total=cart.reduce((s,p)=>s+Number(p.price),0);
+ const orderItems=cart.map(p=>({
+  id:p.id,
+  name:p.name,
+  price:Number(p.price)
+ }));
+
+ const button=document.getElementById("sendOrderButton");
+ button.disabled=true;
+ button.textContent="جاري تسجيل الطلب...";
+
+ const {error}=await db.from("orders").insert({
+  customer_name:name,
+  customer_phone:phone,
+  customer_address:address,
+  items:orderItems,
+  total:total,
+  status:"جديد"
+ });
+
+ button.disabled=false;
+ button.textContent="إرسال الطلب على واتساب";
+
+ if(error){
+  alert("فشل تسجيل الطلب: "+error.message);
+  return;
+ }
+
+ let text="طلب جديد من متجر LAMMA ❤️\n";
+ text+="الاسم: "+name+"\n";
+ text+="التليفون: "+phone+"\n";
+ text+="العنوان: "+address+"\n";
+ text+="المنتجات:\n";
+
+ orderItems.forEach(p=>{
+  text+="- "+p.name+" : "+p.price+" جنيه\n";
+ });
+
+ text+="الإجمالي: "+total+" جنيه";
+
+ cart=[];
+ showCart();
+
+ ["customerName","customerPhone","customerAddress"].forEach(id=>{
+  document.getElementById(id).value="";
+ });
+
+ window.location.href="https://wa.me/"+whatsappNumber+"?text="+encodeURIComponent(text);
+
+
+async function sendOrder(){
+ if(!cart.length){alert("السلة فارغة");return;}
+
+ const name=document.getElementById("customerName").value.trim();
+ const phone=document.getElementById("customerPhone").value.trim();
+ const address=document.getElementById("customerAddress").value.trim();
+
+ if(!name||!phone||!address){
+  alert("اكتب اسمك ورقمك وعنوانك");
+  return;
+ }
+
+ const total=cart.reduce((s,p)=>s+Number(p.price),0);
+ const orderItems=cart.map(p=>({
+  id:p.id,
+  name:p.name,
+  price:Number(p.price)
+ }));
+
+ const button=document.getElementById("sendOrderButton");
+ button.disabled=true;
+ button.textContent="جاري تسجيل الطلب...";
+
+ const {error}=await db.from("orders").insert({
+  customer_name:name,
+  customer_phone:phone,
+  customer_address:address,
+  items:orderItems,
+  total:total,
+  status:"جديد"
+ });
+
+ button.disabled=false;
+ button.textContent="إرسال الطلب على واتساب";
+
+ if(error){
+  alert("فشل تسجيل الطلب: "+error.message);
+  return;
+ }
+
+ let text="طلب جديد من متجر LAMMA ❤️\n";
+ text+="الاسم: "+name+"\n";
+ text+="التليفون: "+phone+"\n";
+ text+="العنوان: "+address+"\n";
+ text+="المنتجات:\n";
+
+ orderItems.forEach(p=>{
+  text+="- "+p.name+" : "+p.price+" جنيه\n";
+ });
+
+ text+="الإجمالي: "+total+" جنيه";
+
+ cart=[];
+ showCart();
+
+ ["customerName","customerPhone","customerAddress"].forEach(id=>{
+  document.getElementById(id).value="";
+ });
+
+ window.location.href="https://wa.me/"+whatsappNumber+"?text="+encodeURIComponent(text);
+
+async function sendOrder(){
+ if(!cart.length){alert("السلة فارغة");return;}
+
+ const name=document.getElementById("customerName").value.trim();
+ const phone=document.getElementById("customerPhone").value.trim();
+ const address=document.getElementById("customerAddress").value.trim();
+
+ if(!name||!phone||!address){
+  alert("اكتب اسمك ورقمك وعنوانك");
+  return;
+ }
+
+ const total=cart.reduce((s,p)=>s+Number(p.price),0);
+ const orderItems=cart.map(p=>({
+  id:p.id,
+  name:p.name,
+  price:Number(p.price)
+ }));
+
+ const button=document.getElementById("sendOrderButton");
+ button.disabled=true;
+ button.textContent="جاري تسجيل الطلب...";
+
+ const {error}=await db.from("orders").insert({
+  customer_name:name,
+  customer_phone:phone,
+  customer_address:address,
+  items:orderItems,
+  total:total,
+  status:"جديد"
+ });
+
+ button.disabled=false;
+ button.textContent="إرسال الطلب على واتساب";
+
+ if(error){
+  alert("فشل تسجيل الطلب: "+error.message);
+  return;
+ }
+
+ let text="طلب جديد من متجر LAMMA ❤️\n";
+ text+="الاسم: "+name+"\n";
+ text+="التليفون: "+phone+"\n";
+ text+="العنوان: "+address+"\n";
+ text+="المنتجات:\n";
+
+ orderItems.forEach(p=>{
+  text+="- "+p.name+" : "+p.price+" جنيه\n";
+ });
+
+ text+="الإجمالي: "+total+" جنيه";
+
+ cart=[];
+ showCart();
+
+ ["customerName","customerPhone","customerAddress"].forEach(id=>{
+  document.getElementById(id).value="";
+ });
+
+ window.location.href="https://wa.me/"+whatsappNumber+"?text="+encodeURIComponent(text);
 }
+
+
 async function login(){
  const email=document.getElementById("email").value.trim(),password=document.getElementById("password").value;
  const {error}=await db.auth.signInWithPassword({email,password});
