@@ -49,8 +49,8 @@ footer{background:var(--black);color:white;text-align:center;padding:30px 15px;m
 <label for="customText">الاسم أو الكلام اللي عايز يتكتب</label><input id="customText" maxlength="250" placeholder="مثلاً: اسم أو عبارة خاصة"><label for="customDetails">وصف التصميم</label><textarea id="customDetails" required maxlength="1500" placeholder="احكيلنا فكرتك: الألوان، شكل التصميم، المقاس أو أي تفاصيل مهمة..."></textarea>
 <div class="field"><label for="customQuantity">الكمية</label><input id="customQuantity" type="number" min="1" max="100" value="1" required></div><label for="customReference">صورة مرجعية للتصميم (اختياري)</label><input id="customReference" type="file" accept="image/jpeg,image/png,image/webp"><p class="hint">JPG أو PNG أو WEBP، بحد أقصى 5 ميجابايت.</p>
 <p class="custom-note">هنراجع طلبك ونتواصل معاك لتأكيد التصميم والسعر قبل التنفيذ. لا يتم عرض سعر أو ميزانية في الطلب.</p><button class="submit-custom" id="customSubmit" type="submit">إرسال طلب التصميم</button><p id="customStatus" role="status"></p></form></section>
-<section id="cart" class="panel"><h2>سلة مشترياتك 🛍️</h2><div class="section-line" style="margin-right:0"></div><div id="cartItems">السلة فارغة</div><h3 id="total">الإجمالي: 0 جنيه</h3><hr><h3>بيانات التوصيل</h3><input id="customerName" placeholder="اسمك" maxlength="100"><input id="customerPhone" type="tel" placeholder="رقم تليفونك" maxlength="30"><textarea id="customerAddress" placeholder="عنوان التوصيل بالتفصيل" maxlength="1000"></textarea><button id="sendOrderButton" onclick="sendOrder()">إرسال الطلب على واتساب</button></section>
-<section id="track" class="panel"><h2>تابع حالة طلبك 📦</h2><p class="section-intro">اكتب رقم الطلب ورقم الموبايل المسجل في الطلب.</p><div class="form-grid"><input id="trackId" type="text" placeholder="رقم الطلب"><input id="trackPhone" type="tel" placeholder="رقم الموبايل"></div><button onclick="trackOrder()">عرض حالة الطلب</button><div id="trackResult" class="notice hidden" role="status"></div><p class="hint">تعتمد إمكانية عرض حالة الطلب على إعدادات صلاحيات القراءة في قاعدة البيانات.</p></section>
+<section id="cart" class="panel"><h2>سلة مشترياتك 🛍️</h2><div class="section-line" style="margin-right:0"></div><div id="cartItems">السلة فارغة</div><h3 id="total">الإجمالي: 0 جنيه</h3><hr><h3>بيانات التوصيل</h3><input id="customerName" placeholder="اسمك" maxlength="100"><input id="customerPhone" type="tel" placeholder="رقم تليفونك" maxlength="30"><textarea id="customerAddress" placeholder="عنوان التوصيل بالتفصيل" maxlength="1000"></textarea><button id="sendOrderButton" onclick="sendOrder()">إرسال الطلب على واتساب</button><p id="cartOrderStatus" class="notice hidden" role="status"></p></section>
+<section id="track" class="panel"><h2>تابع حالة طلبك 📦</h2><p class="section-intro">اكتب رقم الطلب ورقم الموبايل المسجل في الطلب.</p><div class="form-grid"><input id="trackId" type="text" placeholder="رقم الطلب"><input id="trackPhone" type="tel" placeholder="رقم الموبايل"></div><button onclick="trackOrder()">عرض حالة الطلب</button><div id="trackResult" class="notice hidden" role="status"></div><p class="hint">استخدم رقم الطلب ورقم الموبايل نفسهما اللذين سجلت بهما الطلب.</p></section>
 <section id="recentSection"><div class="section-title"><h2>شوهدت مؤخرًا</h2><div class="section-line"></div></div><div id="recentProducts" class="products"><p class="small">المنتجات التي تشاهدها ستظهر هنا.</p></div></section>
 <section id="reviews" class="panel"><h2>آراء عملائنا ❤️</h2><p class="section-intro">يسعدنا نسمع رأيك في تجربة لَمّة.</p><form id="reviewForm"><div class="form-grid"><input id="reviewName" maxlength="80" required placeholder="اسمك"><select id="reviewRating" required><option value="5">★★★★★ ممتاز</option><option value="4">★★★★☆ جيد جدًا</option><option value="3">★★★☆☆ جيد</option><option value="2">★★☆☆☆ مقبول</option><option value="1">★☆☆☆☆ يحتاج تحسين</option></select></div><textarea id="reviewText" maxlength="500" required placeholder="اكتب رأيك في تجربتك"></textarea><button type="submit">إرسال التقييم</button></form><div class="notice">التقييمات تُحفظ على هذا الجهاز في النسخة الحالية. لن تظهر كتقييمات عامة لكل الزوار إلا بعد إضافة جدول تقييمات وسياسة صلاحيات مناسبة في Supabase.</div><div id="reviewsList"></div></section>
 <section id="about" class="panel"><h2>حكايتنا مع لَمّة</h2><div class="section-line" style="margin-right:0"></div><p>في لَمّة بنؤمن إن الهدية مش مجرد حاجة بنقدمها، دي ذكرى ومشاعر ولحظة حلوة بتفضل في القلب. بنهتم بكل تفصيلة علشان نخلي مناسبتك أجمل.</p><p><strong>LAMMA — هدايا بتجمعنا ❤️</strong></p></section>
@@ -71,6 +71,29 @@ const getIdList=key=>readStore(key,[]).map(String);
 function msg(t){document.getElementById("message").textContent=t}
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function money(n){return Number(n||0).toLocaleString("ar-EG")+" جنيه"}
+async function createOrderWithNumber(order){
+  const {data,error}=await db.rpc("create_lamma_order",{
+    p_customer_name:order.customer_name,
+    p_customer_phone:order.customer_phone,
+    p_customer_address:order.customer_address,
+    p_items:order.items,
+    p_total:order.total,
+    p_status:order.status||"جديد"
+  });
+  if(error)throw error;
+  const id=(data&&typeof data==="object")?(data.id??data.order_id??data[0]?.id):data;
+  if(id===null||id===undefined||id==="")throw new Error("تم إرسال الطلب لكن لم يصل رقم الطلب من قاعدة البيانات. تواصل معنا قبل إعادة الإرسال.");
+  return id;
+}
+function showOrderSuccess(element,orderId,message,whatsappText){
+  element.classList.remove("hidden");
+  element.textContent=message+" رقم طلبك هو: #"+orderId+". احتفظ بالرقم لاستخدامه في تتبع الطلب. ";
+  const link=document.createElement("a");
+  link.href="https://wa.me/"+whatsappNumber+"?text="+encodeURIComponent(whatsappText);
+  link.target="_blank";link.rel="noopener noreferrer";link.textContent="اضغط هنا لإرسال التفاصيل على واتساب";
+  link.style.cssText="display:inline-block;margin:8px 4px;color:#8b6425;font-weight:bold;text-decoration:underline";
+  element.appendChild(link);
+}
 function selectCategory(c){activeCategory=c;document.querySelectorAll("#categoryList .category").forEach(e=>e.classList.toggle("active",e.dataset.category===c));document.getElementById("productsHeading").textContent=c||"منتجاتنا";showProducts()}
 document.querySelectorAll("#categoryList .category").forEach(e=>e.addEventListener("click",()=>selectCategory(e.dataset.category)));
 document.getElementById("searchInput").addEventListener("input",showProducts);
@@ -91,53 +114,91 @@ function showBoxProducts(){const a=document.getElementById("boxProducts");if(!a)
 function toggleBoxItem(id){boxSelection=boxSelection.includes(id)?boxSelection.filter(x=>x!==id):[...boxSelection,id];showBoxProducts()}
 function rememberRecent(id){let r=getIdList("lamma_recent").filter(x=>x!==String(id));r.unshift(String(id));writeStore("lamma_recent",r.slice(0,6))}
 function renderRecent(){const ids=getIdList("lamma_recent"),list=ids.map(id=>products.find(p=>String(p.id)===id)).filter(Boolean);document.getElementById("recentProducts").innerHTML=list.length?list.map(productCard).join(""):"<p class='small'>المنتجات التي تشاهدها ستظهر هنا بعد إضافتها للسجل.</p>"}
-async function submitBoxRequest(){const name=document.getElementById("boxName").value.trim(),phone=document.getElementById("boxPhone").value.trim(),address=document.getElementById("boxAddress").value.trim(),notes=document.getElementById("boxNotes").value.trim(),chosen=products.filter(p=>boxSelection.includes(Number(p.id))&&!isHidden(p.id));const s=document.getElementById("boxStatus");if(!name||!phone||!address||!chosen.length){s.textContent="اكتب بياناتك وعنوانك واختار منتجًا واحدًا على الأقل.";return}const items=[{name:"بوكس مخصص",price:0,custom_details:{type:"custom_box",selected_products:chosen.map(p=>({id:p.id,name:p.name})),notes,quote_required:true}}];try{const {error}=await db.from("orders").insert({customer_name:name,customer_phone:phone,customer_address:address,items,total:0,status:"جديد"});if(error)throw error;let m="طلب بوكس مخصص من LAMMA 🎁\nالاسم: "+name+"\nالهاتف: "+phone+"\nالعنوان: "+address+"\nالمنتجات المختارة:\n"+chosen.map(p=>"- "+p.name).join("\n")+"\nالتفاصيل: "+notes+"\nالسعر يحدده متجر LAMMA بعد مراجعة الطلب.";s.textContent="تم تسجيل الطلب، هنفتح واتساب لإرسال التفاصيل.";window.location.assign("https://api.whatsapp.com/send?phone="+whatsappNumber+"&text="+encodeURIComponent(m));}catch(e){s.textContent="تعذر تسجيل الطلب: "+(e.message||"خطأ غير معروف")}}
+async function submitBoxRequest(){
+  const name=document.getElementById("boxName").value.trim();
+  const phone=document.getElementById("boxPhone").value.trim();
+  const address=document.getElementById("boxAddress").value.trim();
+  const notes=document.getElementById("boxNotes").value.trim();
+  const chosen=products.filter(p=>boxSelection.includes(Number(p.id))&&!isHidden(p.id));
+  const status=document.getElementById("boxStatus");
+  if(!name||!phone||!address||!chosen.length){status.textContent="اكتب بياناتك وعنوانك واختار منتجًا واحدًا على الأقل.";return}
+  const items=[{name:"بوكس مخصص",price:0,custom_details:{type:"custom_box",selected_products:chosen.map(p=>({id:p.id,name:p.name})),notes,quote_required:true}}];
+  try{
+    const orderId=await createOrderWithNumber({customer_name:name,customer_phone:phone,customer_address:address,items,total:0,status:"جديد"});
+    const message="طلب بوكس مخصص من LAMMA 🎁\nرقم الطلب: #"+orderId+"\nالاسم: "+name+"\nالهاتف: "+phone+"\nالعنوان: "+address+"\nالمنتجات المختارة:\n"+chosen.map(p=>"- "+p.name).join("\n")+"\nالتفاصيل: "+notes+"\nالسعر يحدده متجر LAMMA بعد مراجعة الطلب.";
+    boxSelection=[];showBoxProducts();
+    showOrderSuccess(status,orderId,"تم تسجيل طلب البوكس بنجاح!",message);
+  }catch(error){status.textContent="تعذر تسجيل الطلب: "+(error.message||"خطأ غير معروف")}
+}
 async function sendOrder(){
   if(!cart.length){alert("السلة فارغة");return}
   const name=document.getElementById("customerName").value.trim();
   const phone=document.getElementById("customerPhone").value.trim();
   const address=document.getElementById("customerAddress").value.trim();
   if(!name||!phone||!address){alert("اكتب اسمك ورقمك وعنوانك");return}
-
-  const total=cart.reduce((s,p)=>s+Number(p.price),0);
+  const total=cart.reduce((sum,p)=>sum+Number(p.price),0);
   const items=cart.map(p=>({id:p.id,name:p.name,price:Number(p.price)}));
   const button=document.getElementById("sendOrderButton");
-  button.disabled=true;
-  button.textContent="جاري تسجيل الطلب...";
-
+  const status=document.getElementById("cartOrderStatus");
+  button.disabled=true;button.textContent="جاري تسجيل الطلب...";
+  status.classList.add("hidden");status.textContent="";
   try{
-    // Insert only: do not request returned rows, which would require SELECT permission.
-    const {error}=await db.from("orders").insert({
-      customer_name:name,
-      customer_phone:phone,
-      customer_address:address,
-      items,
-      total,
-      status:"جديد"
-    });
-    if(error)throw error;
-
+    const orderId=await createOrderWithNumber({customer_name:name,customer_phone:phone,customer_address:address,items,total,status:"جديد"});
     const message=`طلب جديد من متجر LAMMA ❤️
+رقم الطلب: #${orderId}
 الاسم: ${name}
 التليفون: ${phone}
 العنوان: ${address}
 المنتجات:
 ${items.map(p=>"- "+p.name+" : "+p.price+" جنيه").join("\n")}
 الإجمالي: ${total} جنيه`;
-
-    cart=[];
-    showCart();
+    cart=[];showCart();
     button.textContent="تم تسجيل الطلب";
-    location.assign("https://wa.me/"+whatsappNumber+"?text="+encodeURIComponent(message));
+    showOrderSuccess(status,orderId,"تم تسجيل طلبك بنجاح!",message);
   }catch(error){
     alert("تعذر تسجيل الطلب: "+(error.message||"خطأ غير معروف"));
-    button.disabled=false;
-    button.textContent="إرسال الطلب على واتساب";
+    button.disabled=false;button.textContent="إرسال الطلب على واتساب";
   }
 }
 document.getElementById("customForm").addEventListener("submit",submitCustomRequest);
-async function submitCustomRequest(e){e.preventDefault();const name=document.getElementById("customName").value.trim(),phone=document.getElementById("customPhone").value.trim(),product=document.getElementById("customProduct").value,textWanted=document.getElementById("customText").value.trim(),details=document.getElementById("customDetails").value.trim(),quantity=Number(document.getElementById("customQuantity").value),file=document.getElementById("customReference").files[0],status=document.getElementById("customStatus"),button=document.getElementById("customSubmit");if(!name||!phone||!product||!details||!Number.isInteger(quantity)||quantity<1||quantity>100){status.textContent="راجع البيانات المطلوبة والكمية من 1 إلى 100.";return}if(file&&!["image/jpeg","image/png","image/webp"].includes(file.type)){status.textContent="اختار صورة JPG أو PNG أو WEBP.";return}if(file&&file.size>5*1024*1024){status.textContent="حجم الصورة أكبر من 5 ميجابايت.";return}button.disabled=true;button.textContent="جاري إرسال الطلب...";let referenceUrl=null;try{if(file){const ext=file.type==="image/png"?"png":file.type==="image/webp"?"webp":"jpg",path="custom-requests/"+Date.now()+"-"+Math.random().toString(36).slice(2)+"."+ext;const {error}=await db.storage.from("product-images").upload(path,file,{upsert:false,contentType:file.type});if(error)throw new Error("تعذر رفع الصورة. جرّب بدون صورة أو راجع صلاحيات التخزين. "+error.message);referenceUrl=db.storage.from("product-images").getPublicUrl(path).data.publicUrl}const detailsObj={type:"custom_design",product,requested_text:textWanted,description:details,quantity,reference_image:referenceUrl,quote_required:true};const {error}=await db.from("orders").insert({customer_name:name,customer_phone:phone,customer_address:"طلب تصميم مخصص — يتم الاتفاق على التفاصيل والسعر قبل التنفيذ.",items:[{name:"طلب تصميم مخصص — "+product,price:0,custom_details:detailsObj}],total:0,status:"جديد"});if(error)throw error;let m="طلب تصميم مخصص جديد من LAMMA ✨\nالاسم: "+name+"\nرقم الهاتف: "+phone+"\nنوع المنتج: "+product+"\n"+(textWanted?"الاسم/العبارة: "+textWanted+"\n":"")+"التفاصيل: "+details+"\nالكمية: "+quantity+"\n"+(referenceUrl?"الصورة المرجعية: "+referenceUrl+"\n":"")+"السعر يحدده متجر LAMMA بعد مراجعة الطلب.";status.textContent="تم تسجيل طلبك! هنفتح واتساب لإرسال التفاصيل.";document.getElementById("customForm").reset();location.assign("https://api.whatsapp.com/send?phone="+whatsappNumber+"&text="+encodeURIComponent(m))}catch(err){status.textContent="لم يتم إرسال الطلب: "+(err.message||"حاول مرة أخرى");button.disabled=false;button.textContent="إرسال طلب التصميم"}}
-async function trackOrder(){const id=document.getElementById("trackId").value.trim(),phone=document.getElementById("trackPhone").value.trim(),out=document.getElementById("trackResult");out.classList.remove("hidden");if(!id||!phone){out.textContent="اكتب رقم الطلب ورقم الموبايل.";return}out.textContent="جاري البحث...";const {data,error}=await db.from("orders").select("id,customer_phone,status,created_at").eq("id",id).eq("customer_phone",phone).maybeSingle();if(error){out.textContent="تعذر عرض الحالة. قد تحتاج صلاحيات قراءة آمنة لطلبات العميل في Supabase.";return}if(!data){out.textContent="لم يتم العثور على طلب مطابق. راجع البيانات أو تواصل معنا على واتساب.";return}out.textContent="طلب رقم #"+data.id+" — الحالة: "+(data.status||"قيد المراجعة")+" — "+(data.created_at?new Date(data.created_at).toLocaleDateString("ar-EG"):"")}
+async function submitCustomRequest(e){
+  e.preventDefault();
+  const name=document.getElementById("customName").value.trim(),phone=document.getElementById("customPhone").value.trim(),product=document.getElementById("customProduct").value,textWanted=document.getElementById("customText").value.trim(),details=document.getElementById("customDetails").value.trim(),quantity=Number(document.getElementById("customQuantity").value),file=document.getElementById("customReference").files[0],status=document.getElementById("customStatus"),button=document.getElementById("customSubmit");
+  if(!name||!phone||!product||!details||!Number.isInteger(quantity)||quantity<1||quantity>100){status.textContent="راجع البيانات المطلوبة والكمية من 1 إلى 100.";return}
+  if(file&&! ["image/jpeg","image/png","image/webp"].includes(file.type)){status.textContent="اختار صورة JPG أو PNG أو WEBP.";return}
+  if(file&&file.size>5*1024*1024){status.textContent="حجم الصورة أكبر من 5 ميجابايت.";return}
+  button.disabled=true;button.textContent="جاري إرسال الطلب...";
+  let referenceUrl=null;
+  try{
+    if(file){
+      const ext=file.type==="image/png"?"png":file.type==="image/webp"?"webp":"jpg";
+      const path="custom-requests/"+Date.now()+"-"+Math.random().toString(36).slice(2)+"."+ext;
+      const {error}=await db.storage.from("product-images").upload(path,file,{upsert:false,contentType:file.type});
+      if(error)throw new Error("تعذر رفع الصورة. جرّب بدون صورة أو راجع صلاحيات التخزين. "+error.message);
+      referenceUrl=db.storage.from("product-images").getPublicUrl(path).data.publicUrl;
+    }
+    const detailsObj={type:"custom_design",product,requested_text:textWanted,description:details,quantity,reference_image:referenceUrl,quote_required:true};
+    const items=[{name:"طلب تصميم مخصص — "+product,price:0,custom_details:detailsObj}];
+    const customerAddress="طلب تصميم مخصص — يتم الاتفاق على التفاصيل والسعر قبل التنفيذ.";
+    const orderId=await createOrderWithNumber({customer_name:name,customer_phone:phone,customer_address:customerAddress,items,total:0,status:"جديد"});
+    const message="طلب تصميم مخصص جديد من LAMMA ✨\nرقم الطلب: #"+orderId+"\nالاسم: "+name+"\nرقم الهاتف: "+phone+"\nنوع المنتج: "+product+"\n"+(textWanted?"الاسم/العبارة: "+textWanted+"\n":"")+"التفاصيل: "+details+"\nالكمية: "+quantity+"\n"+(referenceUrl?"الصورة المرجعية: "+referenceUrl+"\n":"")+"السعر يحدده متجر LAMMA بعد مراجعة الطلب.";
+    document.getElementById("customForm").reset();
+    showOrderSuccess(status,orderId,"تم تسجيل طلب التصميم بنجاح!",message);
+    button.disabled=false;button.textContent="إرسال طلب التصميم";
+  }catch(error){status.textContent="لم يتم إرسال الطلب: "+(error.message||"حاول مرة أخرى");button.disabled=false;button.textContent="إرسال طلب التصميم"}
+}
+async function trackOrder(){
+  const id=document.getElementById("trackId").value.trim(),phone=document.getElementById("trackPhone").value.trim(),out=document.getElementById("trackResult");
+  out.classList.remove("hidden");
+  if(!id||!phone){out.textContent="اكتب رقم الطلب ورقم الموبايل.";return}
+  if(!/^\d+$/.test(id)){out.textContent="رقم الطلب لازم يكون أرقام فقط.";return}
+  out.textContent="جاري البحث...";
+  const {data,error}=await db.rpc("get_lamma_order_status",{p_order_id:id,p_customer_phone:phone});
+  if(error){out.textContent="تعذر عرض حالة الطلب: "+error.message;return}
+  const order=Array.isArray(data)?data[0]:data;
+  if(!order){out.textContent="لم يتم العثور على طلب مطابق. راجع رقم الطلب ورقم الموبايل.";return}
+  out.textContent="طلب رقم #"+order.id+" — الحالة: "+(order.status||"قيد المراجعة")+" — "+(order.created_at?new Date(order.created_at).toLocaleDateString("ar-EG"):"");
+}
 document.getElementById("reviewForm").addEventListener("submit",e=>{e.preventDefault();const reviews=readStore("lamma_reviews",[]);reviews.unshift({name:document.getElementById("reviewName").value.trim(),rating:Number(document.getElementById("reviewRating").value),text:document.getElementById("reviewText").value.trim(),date:new Date().toISOString()});writeStore("lamma_reviews",reviews.slice(0,30));e.target.reset();renderReviews();alert("شكرًا لمشاركتنا رأيك ❤️")});
 function renderReviews(){const a=document.getElementById("reviewsList"),r=readStore("lamma_reviews",[]);a.innerHTML=r.length?r.map(x=>`<div class="admin-item"><strong>${esc(x.name)}</strong> — ${"★".repeat(x.rating)}${"☆".repeat(5-x.rating)}<p>${esc(x.text)}</p></div>`).join(""):"<p class='small'>لسه مفيش تقييمات على الجهاز ده.</p>"}renderReviews();
 async function login(){const email=document.getElementById("email").value.trim(),password=document.getElementById("password").value,{error}=await db.auth.signInWithPassword({email,password});if(error){msg("فشل تسجيل الدخول: "+error.message);return}document.getElementById("loginArea").classList.add("hidden");document.getElementById("adminArea").classList.remove("hidden");msg("تم تسجيل الدخول");showAdminProducts();loadOrders();loadStats()}
