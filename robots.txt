@@ -1,0 +1,5 @@
+
+User-agent: *
+Allow: /
+
+Sitemap: https://lamma-store-2ly.pages.dev/sitemap.xml
