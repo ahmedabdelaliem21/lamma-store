@@ -48,6 +48,9 @@ footer{background:var(--black);color:white;text-align:center;padding:30px 15px;m
 <label for="customerPhone">رقم الموبايل</label><input id="customerPhone" type="tel" placeholder="رقم تليفونك" maxlength="30">
 <label for="customerAddress">عنوان التوصيل بالتفصيل</label><textarea id="customerAddress" placeholder="عنوان التوصيل بالتفصيل" maxlength="1000"></textarea>
 
+<button id="sendOrderButton" onclick="sendOrder()">إرسال الطلب</button>
+<p id="cartOrderStatus" class="notice hidden" role="status"></p>
+
 <div class="panel custom-panel">
 <h2>صمّم هديتك بنفسك ✨</h2>
 <p class="custom-note">اختياري — لو عايز تطلب هدية بتصميم خاص، اكتب التفاصيل هنا مع طلبك.</p>
@@ -62,7 +65,6 @@ footer{background:var(--black);color:white;text-align:center;padding:30px 15px;m
 <p class="hint">JPG أو PNG أو WEBP، بحد أقصى 5 ميجابايت.</p>
 <p class="custom-note">هنراجع طلبك ونتواصل معاك لتأكيد التصميم والسعر قبل التنفيذ. لا يتم عرض سعر أو ميزانية للتصميم.</p>
 </div>
-<button id="sendOrderButton" onclick="sendOrder()">إرسال الطلب</button><p id="cartOrderStatus" class="notice hidden" role="status"></p>
 </section>
 
 <section id="track" class="panel"><h2>تابع حالة طلبك 📦</h2><p class="section-intro">اكتب رقم الطلب ورقم الموبايل المسجل في الطلب.</p><div class="form-grid"><input id="trackId" type="text" placeholder="رقم الطلب"><input id="trackPhone" type="tel" placeholder="رقم الموبايل"></div><button onclick="trackOrder()">عرض حالة الطلب</button><div id="trackResult" class="notice hidden" role="status"></div><p class="hint">استخدم رقم الطلب ورقم الموبايل نفسهما اللذين سجلت بهما الطلب.</p></section>
