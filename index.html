@@ -87,6 +87,31 @@ footer{background:linear-gradient(130deg,#080807,#21190f,#080807)}
  .card img{height:180px}
 }
 
+
+/* Final mobile layout polish: center a single perfume card and tighten cart spacing */
+#products .products{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),340px));justify-content:center;align-items:stretch;gap:18px;margin:18px auto 24px}
+#products .card{width:100%;max-width:340px;justify-self:center}
+#cart.panel{margin:18px 0 26px;padding:clamp(16px,3vw,28px);background:linear-gradient(145deg,#fffefa,#f8f1e5);border:1px solid #d9c69f;box-shadow:0 10px 28px #21190b0c}
+#cart h2{font-size:clamp(21px,4vw,28px);margin:0 0 8px}
+#cart #cartItems{margin:14px 0 10px}
+#cart #cartItems p{align-items:center;padding:11px 0;border-bottom:1px solid #e9dfcc}
+#cart #total{margin:14px 0 20px;padding:12px 14px;background:#f1e8d7;border-right:3px solid #c9a45c;font-size:clamp(18px,4vw,22px)}
+#cart hr{border:0;border-top:1px solid #e8dcc5;margin:20px 0}
+#cart h3{font-size:17px;margin:12px 0 8px}
+#cart label{display:block;margin-top:9px}
+#cart input,#cart textarea{background:#fff;border-color:#e2d4b9;border-radius:3px}
+#cart #sendOrderButton{margin-top:14px;min-height:48px;font-size:15px;background:linear-gradient(135deg,#e5cb91,#b68d48);color:#17130d;border:1px solid #b88d45;font-weight:bold}
+#cart #sendOrderButton:hover{filter:brightness(1.04)}
+@media(max-width:700px){
+ #products .products{grid-template-columns:minmax(0,1fr);max-width:430px;gap:14px;margin:14px auto 20px}
+ #products .card{max-width:100%}
+ #products .card img{height:220px}
+ #cart.panel{margin:14px 0 22px;padding:16px 14px}
+ #cart #cartItems p{font-size:14px}
+ #cart #total{padding:10px 12px;margin:12px 0 16px}
+ #cart input,#cart textarea{font-size:16px}
+ #cart #sendOrderButton{width:100%}
+}
 </style>
 </head>
 <body>
@@ -156,7 +181,7 @@ document.getElementById("searchInput").addEventListener("input",showProducts);
 function clearSearch(){document.getElementById("searchInput").value="";showProducts()}
 function isHidden(id){return getIdList("waqar_hidden").includes(String(id))}
 function isFeatured(id){return getIdList("waqar_featured").includes(String(id))}
-function visibleProducts(){return products.filter(p=>!isHidden(p.id))}
+function visibleProducts(){return products.filter(p=>!isHidden(p.id)&&!/^\s*تورته\s*$/i.test(String(p.name||"")))}
 async function loadProducts(){
  const a=document.getElementById("productsList");const {data,error}=await db.from("products").select("*").order("created_at",{ascending:false});
  if(error){a.textContent="تعذر تحميل العطور. راجع اتصال قاعدة البيانات.";return}
