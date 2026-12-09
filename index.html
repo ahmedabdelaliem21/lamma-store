@@ -25,18 +25,90 @@ input,textarea,select{width:100%;padding:11px;margin:6px 0;border:1px solid #e4d
 .notice{padding:11px;background:#f7f1e5;border:1px solid var(--border);border-radius:4px;font-size:13px;margin:10px 0}.inline-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.inline-actions input{flex:1;min-width:180px}
 footer{background:var(--black);color:white;text-align:center;padding:30px 15px;margin-top:45px;border-top:2px solid var(--gold)}footer strong{color:var(--gold2);font:25px Georgia;letter-spacing:3px}footer p{color:#d4c7ad;margin:5px}
 @media(max-width:650px){.logo-name{font-size:35px}.hero{min-height:320px;padding:35px 12px;margin:15px 0 28px}.hero h2{font-size:27px}.container{padding:12px}nav{gap:10px}nav a{font-size:11px}.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card img{height:175px}.card h3{font-size:14px}.card p{font-size:12px}.card-actions button{padding:7px 8px;font-size:11px}.category-list{grid-template-columns:repeat(2,minmax(0,1fr))}.panel{padding:15px}.form-grid{grid-template-columns:1fr}}
+
+/* WAQAR — premium storefront refresh */
+body{background:#f1eadc;color:#211b12}
+header{position:relative;overflow:hidden;padding:18px 15px 20px;background:linear-gradient(135deg,#080807,#211a10 55%,#090908);border-bottom:1px solid #b88d45}
+header:before,header:after{content:"";position:absolute;width:220px;height:220px;border:1px solid #c9a45c22;border-radius:50%;top:-145px}
+header:before{right:-65px}header:after{left:-65px}
+.logo-mark{width:48px;height:48px;border-radius:15px 15px 22px 22px;transform:rotate(45deg);font:29px Georgia;border-color:#d8b56d;box-shadow:0 0 24px #c9a45c22}
+.logo-mark{position:relative}.logo-mark::first-letter{transform:rotate(-45deg)}
+.logo-name{font-size:37px;letter-spacing:9px;text-shadow:0 3px 18px #d0a65a44}
+.logo-ar{font-size:21px;font-weight:bold;color:#e7cc91}
+.logo-tag{font-size:11px;letter-spacing:1.5px;color:#b9aa8c}
+nav{background:#0b0a08f5;backdrop-filter:blur(12px);border-bottom:1px solid #b88d4577;gap:clamp(10px,2vw,24px);padding:13px 8px}
+nav a{font-size:13px;letter-spacing:.2px}
+.container{max-width:1180px;padding:22px}
+.waqar-intro{position:relative;isolation:isolate;min-height:440px;margin:24px 0 46px;padding:45px clamp(22px,5vw,70px);display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:22px;overflow:hidden;border:1px solid #b88d45;border-radius:5px;background:radial-gradient(ellipse at 72% 48%,#3b2c17 0,#1b160f 34%,#090908 76%);box-shadow:0 24px 60px #21180d24;color:#fff}
+.waqar-intro:before{content:"";position:absolute;inset:14px;border:1px solid #d5b66b30;pointer-events:none;z-index:-1}
+.intro-copy{position:relative;z-index:2}
+.intro-kicker{display:inline-flex;align-items:center;gap:10px;color:#e6c985;font-size:11px;letter-spacing:3px;font-weight:bold}
+.intro-kicker:before{content:"";width:28px;height:1px;background:#c9a45c}
+.intro-copy h2{font-size:clamp(32px,5vw,56px);line-height:1.35;color:#f0d69c;margin:18px 0 12px;font-weight:700}
+.intro-copy h2 span{display:block;color:#fff;font-size:.62em;font-weight:400;letter-spacing:1px}
+.intro-copy p{max-width:510px;color:#d2c4a8;font-size:16px;line-height:2;margin:0 0 24px}
+.intro-actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.intro-primary{display:inline-flex;justify-content:center;align-items:center;padding:13px 26px;background:linear-gradient(135deg,#f0d79e,#b88c45);color:#171109;font-weight:bold;border:1px solid #f1d99f;border-radius:2px;box-shadow:0 8px 25px #c9a45c24}
+.intro-secondary{color:#ead8b3;border-bottom:1px solid #c9a45c;padding:9px 2px;font-size:13px}
+.intro-seal{display:flex;justify-content:center;align-items:center;min-height:310px;position:relative}
+.intro-seal:before,.intro-seal:after{content:"";position:absolute;border:1px solid #c9a45c45;border-radius:50%;width:280px;height:280px}
+.intro-seal:after{width:230px;height:230px;border-style:dashed;opacity:.55}
+.perfume-art{position:relative;width:138px;height:205px;border:2px solid #d4b36d;border-radius:24px 24px 17px 17px;background:linear-gradient(100deg,#17130e 0%,#6d5127 22%,#20190f 48%,#a47a38 72%,#17130e 100%);box-shadow:inset 0 0 22px #f3d28a55,0 20px 45px #0009;z-index:1}
+.perfume-art:before{content:"";position:absolute;width:48px;height:28px;top:-30px;left:43px;border:2px solid #d4b36d;border-bottom:0;border-radius:5px 5px 0 0;background:linear-gradient(90deg,#342719,#c9a45c,#342719)}
+.perfume-art:after{content:"WAQAR\\A وقار";white-space:pre;position:absolute;top:76px;left:12px;right:12px;padding:12px 2px;text-align:center;line-height:2;color:#f2d99e;font: bold 14px Georgia;border-top:1px solid #d7b76d;border-bottom:1px solid #d7b76d;letter-spacing:2px}
+.art-glow{position:absolute;width:190px;height:190px;border-radius:50%;background:#c99b4a1c;filter:blur(28px)}
+.intro-foot{display:flex;gap:22px;flex-wrap:wrap;margin-top:26px;color:#b9aa8c;font-size:11px}
+.intro-foot span{display:flex;align-items:center;gap:7px}.intro-foot b{color:#e7ca8d;font-size:15px}
+#products{padding:12px 0}
+#products .section-title{margin-bottom:22px}
+#products .section-title h2{font-size:30px;color:#21190e}
+#products .section-intro{font-size:14px}
+#products .inline-actions{max-width:700px;margin:0 auto 22px}
+#products .inline-actions input{border-radius:2px;background:#fffdf8}
+.card{border:1px solid #e0d2b6;border-radius:3px;box-shadow:0 9px 24px #241b0e0b;transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-5px);box-shadow:0 16px 30px #241b0e18}
+.card img{background:linear-gradient(145deg,#f4eddf,#e5d8c1);height:260px}
+.card h3{color:#241b10}
+.card .price{color:#9a702e!important}
+.card-actions button{border-radius:2px}
+.panel{border-color:#e2d4b9;box-shadow:0 12px 30px #21190b0a;border-radius:3px}
+footer{background:linear-gradient(130deg,#080807,#21190f,#080807)}
+@media(max-width:700px){
+ .container{padding:13px}
+ .waqar-intro{grid-template-columns:1fr;min-height:unset;text-align:center;padding:34px 20px 27px;margin:15px 0 32px;gap:8px}
+ .intro-copy{order:1}.intro-seal{order:0;min-height:205px}
+ .intro-seal:before{width:190px;height:190px}.intro-seal:after{width:158px;height:158px}
+ .perfume-art{transform:scale(.76);margin:-20px 0}
+ .intro-copy h2{font-size:35px;margin:10px 0}
+ .intro-copy p{font-size:14px;margin:0 auto 17px}
+ .intro-actions{justify-content:center}
+ .intro-foot{justify-content:center;gap:12px 18px;margin-top:19px}
+ .logo-name{font-size:32px}
+ .card img{height:180px}
+}
+
 </style>
 </head>
 <body>
 <header><div class="logo-mark">و</div><h1 class="logo-name">WAQAR</h1><p class="logo-ar">وقار</p><p class="logo-tag">مش مجرد عطر... دي هيبة وحضور</p></header>
 <nav>
-<a href="#home">الرئيسية</a><a href="#categories">العطور</a><a href="#products">منتجاتنا</a><a href="#cart">السلة 🛍️</a><a href="#track">تتبع طلبك</a><a href="#about">عن وقار</a>
+<a href="#products">العطور</a><a href="#products">منتجاتنا</a><a href="#cart">السلة 🛍️</a><a href="#track">تتبع طلبك</a><a href="#about">عن وقار</a>
 </nav>
 <main class="container">
-<div class="hero" id="home"><span class="eyebrow">WAQAR • LUXURY PERFUMES</span><h2>خلي حضورك يتكلم عنك</h2><p>عطرك هو أول انطباع... وآخر ذكرى. اكتشف عطور وقار واختار الريحة اللي تشبه شخصيتك.</p><a class="gold-button" href="#products">اكتشف عطور وقار</a></div>
-<section id="categories"><div class="section-title"><h2>اكتشف مجموعتنا</h2><div class="section-line"></div><p class="section-intro">اختار نوع العطر المناسب ليك</p></div><div class="category-list" id="categoryList">
-<div class="category active" data-category="">كل العطور</div><div class="category" data-category="عطور رجالي">🖤 عطور رجالي</div><div class="category" data-category="عطور حريمي">✨ عطور حريمي</div><div class="category" data-category="عطور يونيسكس">♾️ عطور للجنسين</div><div class="category" data-category="عطور مميزة">👑 إصدارات مميزة</div>
-</div></section>
+<section class="waqar-intro" aria-label="مقدمة متجر وقار">
+ <div class="intro-copy">
+  <div class="intro-kicker">WAQAR · LUXURY PERFUMES</div>
+  <h2>العطر مش مجرد ريحة<span>ده أول انطباع وآخر ذكرى</span></h2>
+  <p>اختار عطرك بعناية، وسيب حضورك يتكلم عنك. اكتشف عالم وقار من العطور اللي بتكمّل شخصيتك وتسيب بصمة متتنسيش.</p>
+  <div class="intro-actions">
+   <a class="intro-primary" href="#products">اكتشف عطور وقار</a>
+   <a class="intro-secondary" href="#about">احكي لك عن وقار</a>
+  </div>
+  <div class="intro-foot"><span><b>✦</b> حضور يدوم</span><span><b>✦</b> اختيارات مميزة</span><span><b>✦</b> اطلب بسهولة</span></div>
+ </div>
+ <div class="intro-seal" aria-hidden="true"><div class="art-glow"></div><div class="perfume-art"></div></div>
+</section>
+
 <section id="products"><div class="section-title"><h2 id="productsHeading">عطورنا</h2><div class="section-line"></div><p class="section-intro">اختار عطرك وخلي ليك بصمة مميزة في كل مكان</p></div>
 <div class="inline-actions"><input id="searchInput" type="search" placeholder="ابحث عن عطر..." aria-label="بحث العطور"><button type="button" class="light-button" onclick="clearSearch()">مسح البحث</button></div><div id="productsList" class="products">جاري تحميل العطور...</div></section>
 <section id="cart" class="panel">
@@ -80,8 +152,6 @@ function showOrderSuccess(element,orderId,message,whatsappText){
  element.classList.remove("hidden");element.textContent=message+" رقم طلبك هو: #"+orderId+". احتفظ بالرقم لتتبع الطلب. ";
  const link=document.createElement("a");link.href="https://wa.me/"+whatsappNumber+"?text="+encodeURIComponent(whatsappText);link.target="_blank";link.rel="noopener noreferrer";link.textContent="اضغط هنا لإرسال التفاصيل على واتساب";link.style.cssText="display:inline-block;margin:8px 4px;color:#8b6425;font-weight:bold;text-decoration:underline";element.appendChild(link);
 }
-function selectCategory(c){activeCategory=c;document.querySelectorAll("#categoryList .category").forEach(e=>e.classList.toggle("active",e.dataset.category===c));document.getElementById("productsHeading").textContent=c||"عطورنا";showProducts()}
-document.querySelectorAll("#categoryList .category").forEach(e=>e.addEventListener("click",()=>selectCategory(e.dataset.category)));
 document.getElementById("searchInput").addEventListener("input",showProducts);
 function clearSearch(){document.getElementById("searchInput").value="";showProducts()}
 function isHidden(id){return getIdList("waqar_hidden").includes(String(id))}
