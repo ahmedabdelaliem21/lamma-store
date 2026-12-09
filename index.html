@@ -5,79 +5,56 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#11100e">
 <meta name="google-site-verification" content="cOb_VIoF0cLGUTyXAvfsJ-lnyqWZ2HTHUqtNCSHCIwA">
-<meta name="description" content="LAMMA لَمّة — هدايا بتجمعنا">
-<title>LAMMA | لَمّة — هدايا بتجمعنا</title>
+<meta name="description" content="WAQAR | وقار — عطور تليق بحضورك. اكتشف عطرك المميز واطلبه بسهولة.">
+<title>WAQAR | وقار — عطور تليق بحضورك</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root{--black:#11100e;--gold:#c9a45c;--gold2:#ead5a1;--cream:#f7f3eb;--white:#fffefa;--text:#29251e;--muted:#827966;--border:#e9dfcc}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;font-family:Arial,sans-serif;background:var(--cream);color:var(--text);line-height:1.8}button,input,textarea,select{font:inherit}button{cursor:pointer;transition:.2s}a{text-decoration:none;color:inherit}
 header{background:radial-gradient(ellipse at center,#292319,#11100e 70%);color:white;text-align:center;padding:25px 15px 30px;border-bottom:1px solid var(--gold)}.logo-mark{width:58px;height:58px;margin:auto;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold2);font:34px Georgia}.logo-name{color:var(--gold2);font:bold 42px Georgia;letter-spacing:7px;margin:5px 0 0}.logo-ar{color:var(--gold);font-size:20px;margin:0}.logo-tag{color:#d5c8ad;font-size:12px;margin:0}
 nav{position:sticky;top:0;z-index:50;display:flex;justify-content:center;gap:18px;flex-wrap:wrap;padding:12px 8px;background:#171612f5;border-bottom:1px solid #c9a45c55}nav a{color:#eee4d1;font-size:13px;font-weight:bold}nav a:hover{color:var(--gold2)}
-.container{max-width:1200px;margin:auto;padding:20px}.hero{min-height:330px;margin:24px 0 38px;padding:45px 18px;border-radius:5px;background:radial-gradient(ellipse at center,#40321d,#201b14 48%,#11100e);color:white;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid #a783453b}.eyebrow{color:var(--gold2);letter-spacing:3px;font-size:12px}.hero h2{font:36px/1.5 Georgia;margin:12px 0;color:var(--gold2)}.hero p{color:#e5d9c3}.gold-button{display:inline-block;background:linear-gradient(135deg,#e5cb91,#b68d48);color:#17130d;border:0;border-radius:3px;padding:11px 25px;font-weight:bold}
+.container{max-width:1200px;margin:auto;padding:20px}.hero{min-height:390px;margin:24px 0 38px;padding:45px 18px;border-radius:5px;background:radial-gradient(ellipse at center,#40321d,#201b14 48%,#11100e);color:white;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid #a783453b}.eyebrow{color:var(--gold2);letter-spacing:3px;font-size:12px}.hero h2{font:36px/1.5 Georgia;margin:12px 0;color:var(--gold2)}.hero p{color:#e5d9c3;max-width:650px}.gold-button{display:inline-block;background:linear-gradient(135deg,#e5cb91,#b68d48);color:#17130d;border:0;border-radius:3px;padding:11px 25px;font-weight:bold}
 section{scroll-margin-top:90px}.section-title{text-align:center}section h2{font-size:24px;color:var(--black);margin:10px 0 4px}.section-intro{text-align:center;color:var(--muted);margin:0 0 20px;font-size:14px}.section-line{width:55px;height:2px;background:var(--gold);margin:12px auto 20px}
 .category-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:20px 0 38px}.category{background:var(--white);border:1px solid var(--border);padding:14px 8px;text-align:center;color:#4b402e;font-weight:bold;border-radius:4px;cursor:pointer}.category.active{background:var(--black);color:var(--gold2);border-color:var(--gold)}
-.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:17px;margin:20px 0 38px}.card{background:var(--white);border:1px solid #eee5d5;overflow:hidden;border-radius:5px;padding-bottom:15px;text-align:center;position:relative}.card img{width:100%;height:220px;object-fit:cover;background:#eee8dc;display:block;cursor:pointer}.card h3{margin:12px 10px 3px;font-size:16px;cursor:pointer}.price{color:#a17a36!important;font-size:18px!important;font-weight:bold}.exclusive-badge{display:inline-block;background:#171612;color:#ead5a1;border:1px solid #c9a45c;padding:2px 9px;margin:7px 0 0;border-radius:3px;font-size:10px;letter-spacing:1px}.card p{margin:5px 12px;color:var(--muted);font-size:13px}.card-actions{display:flex;justify-content:center;gap:7px;flex-wrap:wrap;padding:0 8px}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:17px;margin:20px 0 38px}.card{background:var(--white);border:1px solid #eee5d5;overflow:hidden;border-radius:5px;padding-bottom:15px;text-align:center;position:relative}.card img{width:100%;height:250px;object-fit:contain;padding:10px;background:#eee8dc;display:block;cursor:pointer}.card h3{margin:12px 10px 3px;font-size:16px;cursor:pointer}.price{color:#a17a36!important;font-size:18px!important;font-weight:bold}.exclusive-badge{display:inline-block;background:#171612;color:#ead5a1;border:1px solid #c9a45c;padding:2px 9px;margin:7px 0 0;border-radius:3px;font-size:10px;letter-spacing:1px}.card p{margin:5px 12px;color:var(--muted);font-size:13px}.card-actions{display:flex;justify-content:center;gap:7px;flex-wrap:wrap;padding:0 8px}
 button{background:var(--black);color:var(--gold2);border:1px solid var(--gold);border-radius:3px;padding:9px 15px;font-size:13px}button:hover{background:#3a3020}button:disabled{opacity:.6;cursor:not-allowed}.light-button{background:#fffefa;color:#4b402e;border-color:var(--border)}.panel{background:var(--white);padding:23px;border:1px solid var(--border);border-radius:5px;margin:25px 0;box-shadow:0 5px 20px #21190b08}.panel h2{color:#29251e}
 input,textarea,select{width:100%;padding:11px;margin:6px 0;border:1px solid #e4dac8;border-radius:3px;font-size:14px;background:#fffefa;color:#29251e;outline:none}textarea{min-height:90px;resize:vertical}label{font-size:13px;color:#65573e;font-weight:bold}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field{min-width:0}.hint,.small{font-size:12px;color:var(--muted)}.hidden{display:none!important}#admin{display:none}body.admin-mode #admin{display:block}
-.custom-panel{background:linear-gradient(145deg,#171612,#282116);color:#fff;border:1px solid var(--gold);margin:18px 0}.custom-panel h2{color:var(--gold2);text-align:center}.custom-panel .section-intro,.custom-panel label{color:#ded2b9}.custom-panel input,.custom-panel textarea,.custom-panel select{background:#fffefa;color:#29251e}.custom-note{text-align:center;color:#d5c8ad;font-size:13px}
 #cartItems p{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-bottom:1px solid var(--border);padding:8px 0;margin:0}#total{color:#96702f;font-size:20px}#sendOrderButton{width:100%;padding:13px}
 .admin-item,.order-item{padding:14px;border:1px solid var(--border);background:#fffefa;margin:10px 0;border-radius:4px;overflow-wrap:anywhere}.order-item p{margin:5px 0}.status-select{background:white;color:#29251e}.delete-order{background:#a83232;color:white;border-color:#a83232;margin-top:8px}
 .stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}.stat{background:#f7f1e5;border:1px solid var(--border);padding:14px;text-align:center;border-radius:4px}.stat strong{display:block;font-size:22px;color:#96702f}
 .notice{padding:11px;background:#f7f1e5;border:1px solid var(--border);border-radius:4px;font-size:13px;margin:10px 0}.inline-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.inline-actions input{flex:1;min-width:180px}
 footer{background:var(--black);color:white;text-align:center;padding:30px 15px;margin-top:45px;border-top:2px solid var(--gold)}footer strong{color:var(--gold2);font:25px Georgia;letter-spacing:3px}footer p{color:#d4c7ad;margin:5px}
-@media(max-width:650px){.logo-name{font-size:35px}.hero{min-height:290px;padding:35px 12px;margin:15px 0 28px}.hero h2{font-size:27px}.container{padding:12px}nav{gap:10px}nav a{font-size:11px}.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card img{height:155px}.card h3{font-size:14px}.card p{font-size:12px}.card-actions button{padding:7px 8px;font-size:11px}.category-list{grid-template-columns:repeat(2,minmax(0,1fr))}.panel{padding:15px}.form-grid{grid-template-columns:1fr}}
+@media(max-width:650px){.logo-name{font-size:35px}.hero{min-height:320px;padding:35px 12px;margin:15px 0 28px}.hero h2{font-size:27px}.container{padding:12px}nav{gap:10px}nav a{font-size:11px}.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card img{height:175px}.card h3{font-size:14px}.card p{font-size:12px}.card-actions button{padding:7px 8px;font-size:11px}.category-list{grid-template-columns:repeat(2,minmax(0,1fr))}.panel{padding:15px}.form-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<header><div class="logo-mark">L</div><h1 class="logo-name">LAMMA</h1><p class="logo-ar">لَمّة</p><p class="logo-tag">هدايا بتجمعنا</p></header>
+<header><div class="logo-mark">و</div><h1 class="logo-name">WAQAR</h1><p class="logo-ar">وقار</p><p class="logo-tag">مش مجرد عطر... دي هيبة وحضور</p></header>
 <nav>
-<a href="#home">الرئيسية</a><a href="#categories">الأقسام</a><a href="#products">منتجاتنا</a><a href="#cart">السلة 🛍️</a><a href="#track">تتبع طلبك</a><a href="#about">عن لَمّة</a>
+<a href="#home">الرئيسية</a><a href="#categories">العطور</a><a href="#products">منتجاتنا</a><a href="#cart">السلة 🛍️</a><a href="#track">تتبع طلبك</a><a href="#about">عن وقار</a>
 </nav>
 <main class="container">
-<div class="hero" id="home"><span class="eyebrow">LAMMA • SPECIAL GIFTS</span><h2>كل هدية وراها حكاية</h2><p>اختار هديتك، أو اطلب تصميم مخصوص يخلي لحظتك متتنسيش</p><a class="gold-button" href="#products">اكتشف هدايانا</a></div>
-<section id="categories"><div class="section-title"><h2>تسوّق حسب القسم</h2><div class="section-line"></div><p class="section-intro">اختار القسم المناسب وشوف مجموعتنا المميزة</p></div><div class="category-list" id="categoryList">
-<div class="category active" data-category="">عرض كل المنتجات</div><div class="category" data-category="بوكسات هدايا">🎁 بوكسات هدايا</div><div class="category" data-category="بوكسات رمضان">🌙 بوكسات رمضان</div><div class="category" data-category="فوانيس وديكورات">🏮 فوانيس وديكورات</div><div class="category" data-category="هدايا مميزة">✨ هدايا مميزة</div><div class="category" data-category="بوكسات أعياد ميلاد">🎂 بوكسات أعياد ميلاد</div><div class="category" data-category="بوكسات خطوبة">💍 بوكسات خطوبة</div>
+<div class="hero" id="home"><span class="eyebrow">WAQAR • LUXURY PERFUMES</span><h2>خلي حضورك يتكلم عنك</h2><p>عطرك هو أول انطباع... وآخر ذكرى. اكتشف عطور وقار واختار الريحة اللي تشبه شخصيتك.</p><a class="gold-button" href="#products">اكتشف عطور وقار</a></div>
+<section id="categories"><div class="section-title"><h2>اكتشف مجموعتنا</h2><div class="section-line"></div><p class="section-intro">اختار نوع العطر المناسب ليك</p></div><div class="category-list" id="categoryList">
+<div class="category active" data-category="">كل العطور</div><div class="category" data-category="عطور رجالي">🖤 عطور رجالي</div><div class="category" data-category="عطور حريمي">✨ عطور حريمي</div><div class="category" data-category="عطور يونيسكس">♾️ عطور للجنسين</div><div class="category" data-category="عطور مميزة">👑 إصدارات مميزة</div>
 </div></section>
-<section id="products"><div class="section-title"><h2 id="productsHeading">منتجاتنا</h2><div class="section-line"></div><p class="section-intro">اختار الهدية اللي تعبر عنك ❤️</p></div>
-<div class="inline-actions"><input id="searchInput" type="search" placeholder="ابحث عن منتج أو قسم..." aria-label="بحث المنتجات"><button type="button" class="light-button" onclick="clearSearch()">مسح البحث</button></div><div id="productsList" class="products">جاري تحميل المنتجات...</div></section>
-
+<section id="products"><div class="section-title"><h2 id="productsHeading">عطورنا</h2><div class="section-line"></div><p class="section-intro">اختار عطرك وخلي ليك بصمة مميزة في كل مكان</p></div>
+<div class="inline-actions"><input id="searchInput" type="search" placeholder="ابحث عن عطر..." aria-label="بحث العطور"><button type="button" class="light-button" onclick="clearSearch()">مسح البحث</button></div><div id="productsList" class="products">جاري تحميل العطور...</div></section>
 <section id="cart" class="panel">
 <h2>سلة مشترياتك 🛍️</h2><div class="section-line" style="margin-right:0"></div><div id="cartItems">السلة فارغة</div><h3 id="total">الإجمالي: 0 جنيه</h3>
 <hr><h3>بيانات التوصيل</h3>
-<label for="customerName">اسمك</label><input id="customerName" placeholder="اسمك" maxlength="100">
+<label for="customerName">الاسم</label><input id="customerName" placeholder="اكتب اسمك" maxlength="100">
 <label for="customerPhone">رقم الموبايل</label><input id="customerPhone" type="tel" placeholder="رقم تليفونك" maxlength="30">
-<label for="customerAddress">عنوان التوصيل بالتفصيل</label><textarea id="customerAddress" placeholder="عنوان التوصيل بالتفصيل" maxlength="1000"></textarea>
-
-<button id="sendOrderButton" onclick="sendOrder()">إرسال الطلب</button>
-<p id="cartOrderStatus" class="notice hidden" role="status"></p>
-
-<div class="panel custom-panel">
-<h2>صمّم هديتك بنفسك ✨</h2>
-<p class="custom-note">اختياري — لو عايز تطلب هدية بتصميم خاص، اكتب التفاصيل هنا مع طلبك.</p>
-<label for="customProduct">عايز تصمّم إيه؟</label>
-<select id="customProduct">
-<option value="">مش عايز تصميم مخصص</option><option>مج باسم أو صورة</option><option>تيشيرت بطباعة مخصصة</option><option>لوجو أو هوية بصرية</option><option>بوكس أو هدية مخصصة</option><option>منتج أو تصميم تاني</option>
-</select>
-<label for="customText">الاسم أو الكلام اللي عايز يتكتب</label><input id="customText" maxlength="250" placeholder="مثلاً: اسم أو عبارة خاصة">
-<label for="customDetails">وصف التصميم</label><textarea id="customDetails" maxlength="1500" placeholder="احكيلنا فكرتك: الألوان، شكل التصميم، المقاس أو أي تفاصيل مهمة..."></textarea>
-<label for="customQuantity">الكمية</label><input id="customQuantity" type="number" min="1" max="100" value="1">
-<label for="customReference">صورة مرجعية للتصميم (اختياري)</label><input id="customReference" type="file" accept="image/jpeg,image/png,image/webp">
-<p class="hint">JPG أو PNG أو WEBP، بحد أقصى 5 ميجابايت.</p>
-<p class="custom-note">هنراجع طلبك ونتواصل معاك لتأكيد التصميم والسعر قبل التنفيذ. لا يتم عرض سعر أو ميزانية للتصميم.</p>
-</div>
+<label for="customerAddress">عنوان التوصيل بالتفصيل</label><textarea id="customerAddress" placeholder="المحافظة والمنطقة والعنوان بالتفصيل" maxlength="1000"></textarea>
+<button id="sendOrderButton" onclick="sendOrder()">تأكيد وإرسال الطلب</button><p id="cartOrderStatus" class="notice hidden" role="status"></p>
 </section>
-
 <section id="track" class="panel"><h2>تابع حالة طلبك 📦</h2><p class="section-intro">اكتب رقم الطلب ورقم الموبايل المسجل في الطلب.</p><div class="form-grid"><input id="trackId" type="text" placeholder="رقم الطلب"><input id="trackPhone" type="tel" placeholder="رقم الموبايل"></div><button onclick="trackOrder()">عرض حالة الطلب</button><div id="trackResult" class="notice hidden" role="status"></div><p class="hint">استخدم رقم الطلب ورقم الموبايل نفسهما اللذين سجلت بهما الطلب.</p></section>
-
-<section id="recentSection"><div class="section-title"><h2>شوهدت مؤخرًا</h2><div class="section-line"></div></div><div id="recentProducts" class="products"><p class="small">المنتجات التي تشاهدها ستظهر هنا.</p></div></section>
-<section id="reviews" class="panel"><h2>آراء عملائنا ❤️</h2><p class="section-intro">يسعدنا نسمع رأيك في تجربة لَمّة.</p><form id="reviewForm"><div class="form-grid"><input id="reviewName" maxlength="80" required placeholder="اسمك"><select id="reviewRating" required><option value="5">★★★★★ ممتاز</option><option value="4">★★★★☆ جيد جدًا</option><option value="3">★★★☆☆ جيد</option><option value="2">★★☆☆☆ مقبول</option><option value="1">★☆☆☆☆ يحتاج تحسين</option></select></div><textarea id="reviewText" maxlength="500" required placeholder="اكتب رأيك في تجربتك"></textarea><button type="submit">إرسال التقييم</button></form><div class="notice">التقييمات تُحفظ على هذا الجهاز في النسخة الحالية. لن تظهر كتقييمات عامة لكل الزوار إلا بعد إضافة جدول تقييمات وسياسة صلاحيات مناسبة في Supabase.</div><div id="reviewsList"></div></section>
-<section id="about" class="panel"><h2>حكايتنا مع لَمّة</h2><div class="section-line" style="margin-right:0"></div><p>في لَمّة بنؤمن إن الهدية مش مجرد حاجة بنقدمها، دي ذكرى ومشاعر ولحظة حلوة بتفضل في القلب. بنهتم بكل تفصيلة علشان نخلي مناسبتك أجمل.</p><p><strong>LAMMA — هدايا بتجمعنا ❤️</strong></p></section>
-
-<section id="admin" class="panel"><h2>إدارة المتجر 🔐</h2><div id="loginArea"><p>تسجيل دخول صاحب المتجر</p><input id="email" type="email" placeholder="البريد الإلكتروني"><input id="password" type="password" placeholder="كلمة المرور"><button onclick="login()">تسجيل الدخول</button></div>
-<div id="adminArea" class="hidden"><h3>ملخص المتجر</h3><div id="stats" class="stat-grid"></div><hr><h3 id="formTitle">إضافة منتج جديد</h3><input id="productName" placeholder="اسم المنتج" maxlength="150"><input id="productPrice" type="number" min="0" placeholder="السعر بالجنيه"><label for="productCategory">القسم</label><select id="productCategory"><option value="">اختر القسم</option><option>بوكسات هدايا</option><option>بوكسات رمضان</option><option>فوانيس وديكورات</option><option>هدايا مميزة</option><option>بوكسات أعياد ميلاد</option><option>بوكسات خطوبة</option><option>LAMMA EXCLUSIVE</option></select><textarea id="productDescription" placeholder="وصف المنتج"></textarea><label for="productImage">صورة المنتج</label><input id="productImage" type="file" accept="image/*"><label><input id="productFeatured" type="checkbox" style="width:auto"> منتج مميز / LAMMA EXCLUSIVE</label><button onclick="saveProduct()">حفظ المنتج</button><button id="cancelEdit" class="hidden" onclick="resetForm()">إلغاء التعديل</button><hr><h3>منتجات المتجر — تعديل أو حذف أو إخفاء</h3><p class="hint">الإخفاء والتمييز محفوظان على هذا المتصفح فقط في النسخة الحالية.</p><div id="adminProducts"></div><hr><h3>طلبات العملاء 📦</h3><div class="inline-actions"><input id="orderSearch" placeholder="بحث برقم الطلب أو اسم أو هاتف العميل"><button onclick="loadOrders()">تحديث الطلبات</button></div><div id="ordersList">اضغط تحديث الطلبات لعرض الطلبات.</div><button onclick="logout()">تسجيل خروج</button></div><p id="message" class="small"></p></section>
+<section id="recentSection"><div class="section-title"><h2>شوهدت مؤخرًا</h2><div class="section-line"></div></div><div id="recentProducts" class="products"><p class="small">العطور التي تشاهدها ستظهر هنا.</p></div></section>
+<section id="reviews" class="panel"><h2>آراء عملائنا ❤️</h2><p class="section-intro">رأيك يهمنا ويساعدنا نقدم لك الأفضل.</p><form id="reviewForm"><div class="form-grid"><input id="reviewName" maxlength="80" required placeholder="اسمك"><select id="reviewRating" required><option value="5">★★★★★ ممتاز</option><option value="4">★★★★☆ جيد جدًا</option><option value="3">★★★☆☆ جيد</option><option value="2">★★☆☆☆ مقبول</option><option value="1">★☆☆☆☆ يحتاج تحسين</option></select></div><textarea id="reviewText" maxlength="500" required placeholder="اكتب رأيك في العطر وتجربتك"></textarea><button type="submit">إرسال التقييم</button></form><div class="notice">التقييمات تُحفظ على هذا الجهاز في النسخة الحالية، ولن تظهر عامة لكل الزوار إلا بعد إعداد جدول تقييمات في قاعدة البيانات.</div><div id="reviewsList"></div></section>
+<section id="about" class="panel"><h2>عن WAQAR | وقار</h2><div class="section-line" style="margin-right:0"></div><p>في وقار بنؤمن إن العطر مش مجرد رائحة، لكنه جزء من شخصيتك وحضورك. اخترنا لك تجربة عطرية تجمع بين الأناقة والفخامة، لأن لكل شخص بصمته الخاصة.</p><p><strong>WAQAR — مش مجرد عطر... دي هيبة وحضور.</strong></p><p>للطلب والاستفسار: 01140842440</p></section>
+<section id="admin" class="panel"><h2>إدارة متجر وقار 🔐</h2><div id="loginArea"><p>تسجيل دخول صاحب المتجر</p><input id="email" type="email" placeholder="البريد الإلكتروني"><input id="password" type="password" placeholder="كلمة المرور"><button onclick="login()">تسجيل الدخول</button></div>
+<div id="adminArea" class="hidden"><h3>ملخص المتجر</h3><div id="stats" class="stat-grid"></div><hr><h3 id="formTitle">إضافة عطر جديد</h3><input id="productName" placeholder="اسم العطر" maxlength="150"><input id="productPrice" type="number" min="0" placeholder="السعر بالجنيه"><label for="productCategory">نوع العطر</label><select id="productCategory"><option value="">اختر النوع</option><option>عطور رجالي</option><option>عطور حريمي</option><option>عطور يونيسكس</option><option>عطور مميزة</option></select><textarea id="productDescription" placeholder="وصف العطر والنفحات والمميزات"></textarea><label for="productImage">صورة العطر</label><input id="productImage" type="file" accept="image/*"><label><input id="productFeatured" type="checkbox" style="width:auto"> عطر مميز / WAQAR EXCLUSIVE</label><button onclick="saveProduct()">حفظ العطر</button><button id="cancelEdit" class="hidden" onclick="resetForm()">إلغاء التعديل</button><hr><h3>عطور المتجر — تعديل أو حذف أو إخفاء</h3><p class="hint">الإخفاء والتمييز محفوظان على هذا المتصفح فقط في النسخة الحالية.</p><div id="adminProducts"></div><hr><h3>طلبات العملاء 📦</h3><div class="inline-actions"><input id="orderSearch" placeholder="بحث برقم الطلب أو اسم أو هاتف العميل"><button onclick="loadOrders()">تحديث الطلبات</button></div><div id="ordersList">اضغط تحديث الطلبات لعرض الطلبات.</div><button onclick="logout()">تسجيل خروج</button></div><p id="message" class="small"></p></section>
 </main>
-<footer><strong>LAMMA | لَمّة</strong><p>هدايا بتجمعنا</p><p>للطلب والاستفسار: 01140842440</p></footer>
-
+<footer><strong>WAQAR | وقار</strong><p>مش مجرد عطر... دي هيبة وحضور</p><p>للطلب والاستفسار: 01140842440</p></footer>
 <script>
 "use strict";
 const SUPABASE_URL="https://jpkzknawowduigcptlbs.supabase.co";
@@ -92,296 +69,116 @@ const getIdList=key=>readStore(key,[]).map(String);
 function msg(t){document.getElementById("message").textContent=t}
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function money(n){return Number(n||0).toLocaleString("ar-EG")+" جنيه"}
-
 async function createOrderWithNumber(order){
- const {data,error}=await db.rpc("create_lamma_order",{
-  p_customer_name:order.customer_name,p_customer_phone:order.customer_phone,
-  p_customer_address:order.customer_address,p_items:order.items,
-  p_total:order.total,p_status:order.status||"جديد"
- });
+ const {data,error}=await db.rpc("create_lamma_order",{p_customer_name:order.customer_name,p_customer_phone:order.customer_phone,p_customer_address:order.customer_address,p_items:order.items,p_total:order.total,p_status:order.status||"جديد"});
  if(error)throw error;
  const id=(data&&typeof data==="object")?(data.id??data.order_id??data[0]?.id):data;
  if(id===null||id===undefined||id==="")throw new Error("لم يصل رقم الطلب من قاعدة البيانات.");
  return id;
 }
 function showOrderSuccess(element,orderId,message,whatsappText){
- element.classList.remove("hidden");
- element.textContent=message+" رقم طلبك هو: #"+orderId+". احتفظ بالرقم لتتبع الطلب. ";
- const link=document.createElement("a");
- link.href="https://wa.me/"+whatsappNumber+"?text="+encodeURIComponent(whatsappText);
- link.target="_blank";link.rel="noopener noreferrer";link.textContent="اضغط هنا لإرسال التفاصيل على واتساب";
- link.style.cssText="display:inline-block;margin:8px 4px;color:#8b6425;font-weight:bold;text-decoration:underline";
- element.appendChild(link);
+ element.classList.remove("hidden");element.textContent=message+" رقم طلبك هو: #"+orderId+". احتفظ بالرقم لتتبع الطلب. ";
+ const link=document.createElement("a");link.href="https://wa.me/"+whatsappNumber+"?text="+encodeURIComponent(whatsappText);link.target="_blank";link.rel="noopener noreferrer";link.textContent="اضغط هنا لإرسال التفاصيل على واتساب";link.style.cssText="display:inline-block;margin:8px 4px;color:#8b6425;font-weight:bold;text-decoration:underline";element.appendChild(link);
 }
-function selectCategory(c){
- activeCategory=c;
- document.querySelectorAll("#categoryList .category").forEach(e=>e.classList.toggle("active",e.dataset.category===c));
- document.getElementById("productsHeading").textContent=c||"منتجاتنا";showProducts();
-}
+function selectCategory(c){activeCategory=c;document.querySelectorAll("#categoryList .category").forEach(e=>e.classList.toggle("active",e.dataset.category===c));document.getElementById("productsHeading").textContent=c||"عطورنا";showProducts()}
 document.querySelectorAll("#categoryList .category").forEach(e=>e.addEventListener("click",()=>selectCategory(e.dataset.category)));
 document.getElementById("searchInput").addEventListener("input",showProducts);
 function clearSearch(){document.getElementById("searchInput").value="";showProducts()}
-function isHidden(id){return getIdList("lamma_hidden").includes(String(id))}
-function isFeatured(id){return getIdList("lamma_featured").includes(String(id))}
+function isHidden(id){return getIdList("waqar_hidden").includes(String(id))}
+function isFeatured(id){return getIdList("waqar_featured").includes(String(id))}
 function visibleProducts(){return products.filter(p=>!isHidden(p.id))}
 async function loadProducts(){
- const a=document.getElementById("productsList");
- const {data,error}=await db.from("products").select("*").order("created_at",{ascending:false});
- if(error){a.textContent="تعذر تحميل المنتجات. راجع اتصال قاعدة البيانات.";return}
+ const a=document.getElementById("productsList");const {data,error}=await db.from("products").select("*").order("created_at",{ascending:false});
+ if(error){a.textContent="تعذر تحميل العطور. راجع اتصال قاعدة البيانات.";return}
  products=data||[];showProducts();renderRecent();if(isAdminPage)showAdminProducts();loadStats();
 }
 function viewProduct(id){rememberRecent(id);renderRecent()}
 function productCard(p){
- const fav=readStore("lamma_favorites",[]).map(String).includes(String(p.id));
- const featured=isFeatured(p.id)||p.category==="LAMMA EXCLUSIVE";
- return `<article class="card">${featured?'<span class="exclusive-badge">LAMMA EXCLUSIVE</span>':""}${p.image_url?`<img src="${esc(p.image_url)}" alt="${esc(p.name)}" loading="lazy" onclick="viewProduct(${Number(p.id)})">`:""}<h3 onclick="viewProduct(${Number(p.id)})">${esc(p.name)}</h3><p>${esc(p.description||"")}</p><p class="price">${money(p.price)}</p><div class="card-actions"><button onclick="addCart(${Number(p.id)})">أضف للسلة</button><button class="light-button" onclick="toggleFavorite(${Number(p.id)})">${fav?"♥":"♡"} المفضلة</button></div></article>`;
+ const fav=readStore("waqar_favorites",[]).map(String).includes(String(p.id)),featured=isFeatured(p.id);
+ return `<article class="card">${featured?'<span class="exclusive-badge">WAQAR EXCLUSIVE</span>':""}${p.image_url?`<img src="${esc(p.image_url)}" alt="${esc(p.name)}" loading="lazy" onclick="viewProduct(${Number(p.id)})">`:""}<h3 onclick="viewProduct(${Number(p.id)})">${esc(p.name)}</h3><p>${esc(p.description||"")}</p><p class="price">${money(p.price)}</p><div class="card-actions"><button onclick="addCart(${Number(p.id)})">أضف للسلة</button><button class="light-button" onclick="toggleFavorite(${Number(p.id)})">${fav?"♥":"♡"} المفضلة</button></div></article>`;
 }
 function showProducts(){
  const q=document.getElementById("searchInput").value.trim().toLowerCase();
  const visible=visibleProducts().filter(p=>(!activeCategory||(p.category||"").trim()===activeCategory)&&(!q||[p.name,p.description,p.category].join(" ").toLowerCase().includes(q)));
- document.getElementById("productsList").innerHTML=visible.length?visible.map(productCard).join(""):"<p>لا توجد منتجات مطابقة لبحثك حاليًا ❤️</p>";
+ document.getElementById("productsList").innerHTML=visible.length?visible.map(productCard).join(""):"<p>لا توجد عطور مطابقة حاليًا. تابعنا قريبًا ❤️</p>";
 }
-function addCart(id){
- const p=products.find(x=>Number(x.id)===id);
- if(p&&!isHidden(p.id)){cart.push(p);showCart();alert("تمت إضافة المنتج للسلة ❤️")}
-}
+function addCart(id){const p=products.find(x=>Number(x.id)===id);if(p&&!isHidden(p.id)){cart.push(p);showCart();alert("تمت إضافة العطر للسلة ❤️")}}
 function removeCart(i){cart.splice(i,1);showCart()}
 function showCart(){
- const a=document.getElementById("cartItems");
- a.innerHTML=cart.length?cart.map((p,i)=>`<p><span>${esc(p.name)} — ${money(p.price)}</span><button onclick="removeCart(${i})">حذف</button></p>`).join(""):"السلة فارغة";
+ const a=document.getElementById("cartItems");a.innerHTML=cart.length?cart.map((p,i)=>`<p><span>${esc(p.name)} — ${money(p.price)}</span><button onclick="removeCart(${i})">حذف</button></p>`).join(""):"السلة فارغة";
  document.getElementById("total").textContent="الإجمالي: "+money(cart.reduce((s,p)=>s+Number(p.price),0));
 }
-function toggleFavorite(id){
- let f=readStore("lamma_favorites",[]).map(String),k=String(id);
- f=f.includes(k)?f.filter(x=>x!==k):[...f,k];writeStore("lamma_favorites",f);showProducts();
-}
-function rememberRecent(id){
- let r=getIdList("lamma_recent").filter(x=>x!==String(id));
- r.unshift(String(id));writeStore("lamma_recent",r.slice(0,6));
-}
-function renderRecent(){
- const ids=getIdList("lamma_recent"),list=ids.map(id=>products.find(p=>String(p.id)===id)).filter(Boolean);
- document.getElementById("recentProducts").innerHTML=list.length?list.map(productCard).join(""):"<p class='small'>المنتجات التي تشاهدها ستظهر هنا بعد إضافتها للسجل.</p>";
-}
-
+function toggleFavorite(id){let f=readStore("waqar_favorites",[]).map(String),k=String(id);f=f.includes(k)?f.filter(x=>x!==k):[...f,k];writeStore("waqar_favorites",f);showProducts()}
+function rememberRecent(id){let r=getIdList("waqar_recent").filter(x=>x!==String(id));r.unshift(String(id));writeStore("waqar_recent",r.slice(0,6))}
+function renderRecent(){const ids=getIdList("waqar_recent"),list=ids.map(id=>products.find(p=>String(p.id)===id)).filter(Boolean);document.getElementById("recentProducts").innerHTML=list.length?list.map(productCard).join(""):"<p class='small'>العطور التي تشاهدها ستظهر هنا بعد إضافتها للسجل.</p>"}
 async function sendOrder(){
- const name=document.getElementById("customerName").value.trim();
- const phone=document.getElementById("customerPhone").value.trim();
- const address=document.getElementById("customerAddress").value.trim();
- const customProduct=document.getElementById("customProduct").value;
- const customText=document.getElementById("customText").value.trim();
- const customDetails=document.getElementById("customDetails").value.trim();
- const quantity=Number(document.getElementById("customQuantity").value);
- const file=document.getElementById("customReference").files[0];
- const button=document.getElementById("sendOrderButton");
- const status=document.getElementById("cartOrderStatus");
- const hasCustom=Boolean(customProduct);
+ const name=document.getElementById("customerName").value.trim(),phone=document.getElementById("customerPhone").value.trim(),address=document.getElementById("customerAddress").value.trim(),button=document.getElementById("sendOrderButton"),status=document.getElementById("cartOrderStatus");
  if(!name||!phone||!address){alert("اكتب اسمك ورقم موبايلك وعنوان التوصيل.");return}
- if(!cart.length&&!hasCustom){alert("السلة فارغة. أضف منتجًا أو اختر تصميم هدية مخصصًا.");return}
- if(hasCustom&&(!customDetails||!Number.isInteger(quantity)||quantity<1||quantity>100)){
-  alert("اكتب تفاصيل التصميم وتأكد أن الكمية من 1 إلى 100.");return;
- }
- if(file&&!["image/jpeg","image/png","image/webp"].includes(file.type)){alert("اختار صورة JPG أو PNG أو WEBP.");return}
- if(file&&file.size>5*1024*1024){alert("حجم الصورة أكبر من 5 ميجابايت.");return}
- button.disabled=true;button.textContent="جاري تسجيل الطلب...";
- status.classList.add("hidden");status.textContent="";
+ if(!cart.length){alert("السلة فارغة. أضف عطرًا قبل إرسال الطلب.");return}
+ button.disabled=true;button.textContent="جاري تسجيل الطلب...";status.classList.add("hidden");status.textContent="";
  try{
-  let referenceUrl=null;
-  if(file){
-   const ext=file.type==="image/png"?"png":file.type==="image/webp"?"webp":"jpg";
-   const path="custom-requests/"+Date.now()+"-"+Math.random().toString(36).slice(2)+"."+ext;
-   const {error:uploadError}=await db.storage.from("product-images").upload(path,file,{upsert:false,contentType:file.type});
-   if(uploadError)throw new Error("تعذر رفع الصورة المرجعية: "+uploadError.message);
-   referenceUrl=db.storage.from("product-images").getPublicUrl(path).data.publicUrl;
-  }
-  const total=cart.reduce((sum,p)=>sum+Number(p.price),0);
-  const items=cart.map(p=>({id:p.id,name:p.name,price:Number(p.price)}));
-  if(hasCustom){
-   items.push({
-    name:"طلب تصميم مخصص — "+customProduct,
-    price:0,
-    custom_details:{
-     type:"custom_design",product:customProduct,requested_text:customText,
-     description:customDetails,quantity,reference_image:referenceUrl,quote_required:true
-    }
-   });
-  }
-  const orderId=await createOrderWithNumber({
-   customer_name:name,customer_phone:phone,customer_address:address,
-   items,total,status:"جديد"
-  });
-  let message="طلب جديد من متجر LAMMA ❤️\nرقم الطلب: #"+orderId+
-   "\nالاسم: "+name+"\nالتليفون: "+phone+"\nالعنوان: "+address+
-   "\nالمنتجات:\n"+cart.map(p=>"- "+p.name+" : "+money(p.price)).join("\n")+
-   "\nالإجمالي: "+money(total);
-  if(hasCustom){
-   message+="\n\nطلب تصميم مخصص ✨\nنوع التصميم: "+customProduct+
-    (customText?"\nالاسم/العبارة: "+customText:"")+
-    "\nالتفاصيل: "+customDetails+"\nالكمية: "+quantity+
-    (referenceUrl?"\nالصورة المرجعية: "+referenceUrl:"")+
-    "\nالسعر يحدده متجر LAMMA بعد مراجعة الطلب.";
-  }
-  cart=[];showCart();
-  document.getElementById("customProduct").value="";
-  document.getElementById("customText").value="";
-  document.getElementById("customDetails").value="";
-  document.getElementById("customQuantity").value="1";
-  document.getElementById("customReference").value="";
-  button.textContent="تم تسجيل الطلب";
-  showOrderSuccess(status,orderId,"تم تسجيل طلبك بنجاح!",message);
- }catch(error){
-  alert("تعذر تسجيل الطلب: "+(error.message||"خطأ غير معروف"));
-  button.disabled=false;button.textContent="إرسال الطلب";
- }
+  const total=cart.reduce((sum,p)=>sum+Number(p.price),0),items=cart.map(p=>({id:p.id,name:p.name,price:Number(p.price)}));
+  const orderId=await createOrderWithNumber({customer_name:name,customer_phone:phone,customer_address:address,items,total,status:"جديد"});
+  const message="طلب جديد من متجر WAQAR | وقار\nرقم الطلب: #"+orderId+"\nالاسم: "+name+"\nالتليفون: "+phone+"\nالعنوان: "+address+"\nالعطور:\n"+cart.map(p=>"- "+p.name+" : "+money(p.price)).join("\n")+"\nالإجمالي: "+money(total);
+  cart=[];showCart();button.textContent="تم تسجيل الطلب";showOrderSuccess(status,orderId,"تم تسجيل طلبك بنجاح!",message);
+ }catch(error){alert("تعذر تسجيل الطلب: "+(error.message||"خطأ غير معروف"));button.disabled=false;button.textContent="تأكيد وإرسال الطلب"}
 }
 async function trackOrder(){
- const id=document.getElementById("trackId").value.trim(),phone=document.getElementById("trackPhone").value.trim(),out=document.getElementById("trackResult");
- out.classList.remove("hidden");
- if(!id||!phone){out.textContent="اكتب رقم الطلب ورقم الموبايل.";return}
- if(!/^\d+$/.test(id)){out.textContent="رقم الطلب لازم يكون أرقام فقط.";return}
- out.textContent="جاري البحث...";
- const {data,error}=await db.rpc("get_lamma_order_status",{p_order_id:id,p_customer_phone:phone});
+ const id=document.getElementById("trackId").value.trim(),phone=document.getElementById("trackPhone").value.trim(),out=document.getElementById("trackResult");out.classList.remove("hidden");
+ if(!id||!phone){out.textContent="اكتب رقم الطلب ورقم الموبايل.";return}if(!/^\d+$/.test(id)){out.textContent="رقم الطلب لازم يكون أرقام فقط.";return}
+ out.textContent="جاري البحث...";const {data,error}=await db.rpc("get_lamma_order_status",{p_order_id:id,p_customer_phone:phone});
  if(error){out.textContent="تعذر عرض حالة الطلب: "+error.message;return}
- const order=Array.isArray(data)?data[0]:data;
- if(!order){out.textContent="لم يتم العثور على طلب مطابق. راجع رقم الطلب ورقم الموبايل.";return}
+ const order=Array.isArray(data)?data[0]:data;if(!order){out.textContent="لم يتم العثور على طلب مطابق. راجع رقم الطلب ورقم الموبايل.";return}
  out.textContent="طلب رقم #"+order.id+" — الحالة: "+(order.status||"قيد المراجعة")+" — "+(order.created_at?new Date(order.created_at).toLocaleDateString("ar-EG"):"");
 }
-document.getElementById("reviewForm").addEventListener("submit",e=>{
- e.preventDefault();const reviews=readStore("lamma_reviews",[]);
- reviews.unshift({name:document.getElementById("reviewName").value.trim(),rating:Number(document.getElementById("reviewRating").value),text:document.getElementById("reviewText").value.trim(),date:new Date().toISOString()});
- writeStore("lamma_reviews",reviews.slice(0,30));e.target.reset();renderReviews();alert("شكرًا لمشاركتنا رأيك ❤️");
-});
-function renderReviews(){
- const a=document.getElementById("reviewsList"),r=readStore("lamma_reviews",[]);
- a.innerHTML=r.length?r.map(x=>`<div class="admin-item"><strong>${esc(x.name)}</strong> — ${"★".repeat(x.rating)}${"☆".repeat(5-x.rating)}<p>${esc(x.text)}</p></div>`).join(""):"<p class='small'>لسه مفيش تقييمات على الجهاز ده.</p>";
-}renderReviews();
-
+document.getElementById("reviewForm").addEventListener("submit",e=>{e.preventDefault();const reviews=readStore("waqar_reviews",[]);reviews.unshift({name:document.getElementById("reviewName").value.trim(),rating:Number(document.getElementById("reviewRating").value),text:document.getElementById("reviewText").value.trim(),date:new Date().toISOString()});writeStore("waqar_reviews",reviews.slice(0,30));e.target.reset();renderReviews();alert("شكرًا لمشاركتنا رأيك ❤️")});
+function renderReviews(){const a=document.getElementById("reviewsList"),r=readStore("waqar_reviews",[]);a.innerHTML=r.length?r.map(x=>`<div class="admin-item"><strong>${esc(x.name)}</strong> — ${"★".repeat(x.rating)}${"☆".repeat(5-x.rating)}<p>${esc(x.text)}</p></div>`).join(""):"<p class='small'>لسه مفيش تقييمات على الجهاز ده.</p>"}renderReviews();
 async function login(){
- const email=document.getElementById("email").value.trim(),password=document.getElementById("password").value;
- const {error}=await db.auth.signInWithPassword({email,password});
+ const email=document.getElementById("email").value.trim(),password=document.getElementById("password").value;const {error}=await db.auth.signInWithPassword({email,password});
  if(error){msg("فشل تسجيل الدخول: "+error.message);return}
- document.getElementById("loginArea").classList.add("hidden");document.getElementById("adminArea").classList.remove("hidden");
- msg("تم تسجيل الدخول");showAdminProducts();loadOrders();loadStats();
+ document.getElementById("loginArea").classList.add("hidden");document.getElementById("adminArea").classList.remove("hidden");msg("تم تسجيل الدخول");showAdminProducts();loadOrders();loadStats();
 }
-async function logout(){
- await db.auth.signOut();document.getElementById("loginArea").classList.remove("hidden");
- document.getElementById("adminArea").classList.add("hidden");resetForm();msg("تم تسجيل الخروج");
-}
-function renderOrderItems(items){
- if(!Array.isArray(items))return "—";
- return items.map(i=>{
-  if(i.custom_details){
-   const d=i.custom_details;let h="<strong>"+esc(i.name||"طلب مخصص")+"</strong>";
-   if(d.product)h+="<br>نوع التصميم: "+esc(d.product);
-   if(d.selected_products)h+="<br>المنتجات: "+d.selected_products.map(p=>esc(p.name)).join("، ");
-   if(d.requested_text)h+="<br>العبارة: "+esc(d.requested_text);
-   if(d.description)h+="<br>التفاصيل: "+esc(d.description);
-   if(d.notes)h+="<br>ملاحظات البوكس: "+esc(d.notes);
-   h+="<br>الكمية: "+Number(d.quantity||1)+"<br><strong>السعر: يحدده المتجر</strong>";
-   if(d.reference_image)h+='<br><a href="'+esc(d.reference_image)+'" target="_blank" rel="noopener">عرض الصورة المرجعية</a>';
-   return h;
-  }
-  return esc(i.name)+" ("+money(i.price)+")";
- }).join("<hr>");
-}
+async function logout(){await db.auth.signOut();document.getElementById("loginArea").classList.remove("hidden");document.getElementById("adminArea").classList.add("hidden");resetForm();msg("تم تسجيل الخروج")}
+function renderOrderItems(items){if(!Array.isArray(items))return "—";return items.map(i=>esc(i.name)+" ("+money(i.price)+")").join("<hr>")}
 async function loadOrders(){
- const a=document.getElementById("ordersList");a.textContent="جاري تحميل الطلبات...";
- const {data,error}=await db.from("orders").select("*").order("created_at",{ascending:false});
- if(error){a.textContent="تعذر تحميل الطلبات: "+error.message;return}
- ordersCache=data||[];renderOrders();loadStats();
+ const a=document.getElementById("ordersList");a.textContent="جاري تحميل الطلبات...";const {data,error}=await db.from("orders").select("*").order("created_at",{ascending:false});
+ if(error){a.textContent="تعذر تحميل الطلبات: "+error.message;return}ordersCache=data||[];renderOrders();loadStats();
 }
 function renderOrders(){
- const q=(document.getElementById("orderSearch")?.value||"").toLowerCase().trim();
- const data=ordersCache.filter(o=>!q||[o.id,o.customer_name,o.customer_phone].join(" ").toLowerCase().includes(q));
- const a=document.getElementById("ordersList");
+ const q=(document.getElementById("orderSearch")?.value||"").toLowerCase().trim(),data=ordersCache.filter(o=>!q||[o.id,o.customer_name,o.customer_phone].join(" ").toLowerCase().includes(q)),a=document.getElementById("ordersList");
  if(!data.length){a.innerHTML="<p>لا توجد طلبات مطابقة.</p>";return}
- a.innerHTML=data.map(o=>`<div class="order-item"><strong>طلب رقم #${esc(o.id)}</strong><p>العميل: ${esc(o.customer_name)} — ${esc(o.customer_phone)}</p><p>العنوان: ${esc(o.customer_address)}</p><p>تفاصيل الطلب:<br>${renderOrderItems(o.items)}</p><p><strong>الإجمالي: ${money(o.total)}</strong></p><p>التاريخ: ${o.created_at?new Date(o.created_at).toLocaleString("ar-EG"):"—"}</p><label>حالة الطلب:</label><select class="status-select" onchange="updateOrderStatus(${Number(o.id)},this.value)">${["جديد","قيد التجهيز","تم الشحن","تم التسليم","بانتظار موافقة العميل","تم تأكيد التصميم"].map(s=>`<option value="${s}" ${o.status===s?"selected":""}>${s}</option>`).join("")}</select><div class="inline-actions"><button onclick="copyOrder(${Number(o.id)})">نسخ تفاصيل الطلب</button><button class="delete-order" onclick="deleteOrder(${Number(o.id)})">حذف الطلب</button></div></div>`).join("");
+ a.innerHTML=data.map(o=>`<div class="order-item"><strong>طلب رقم #${esc(o.id)}</strong><p>العميل: ${esc(o.customer_name)} — ${esc(o.customer_phone)}</p><p>العنوان: ${esc(o.customer_address)}</p><p>العطور:<br>${renderOrderItems(o.items)}</p><p><strong>الإجمالي: ${money(o.total)}</strong></p><p>التاريخ: ${o.created_at?new Date(o.created_at).toLocaleString("ar-EG"):"—"}</p><label>حالة الطلب:</label><select class="status-select" onchange="updateOrderStatus(${Number(o.id)},this.value)">${["جديد","قيد التجهيز","تم الشحن","تم التسليم"].map(s=>`<option value="${s}" ${o.status===s?"selected":""}>${s}</option>`).join("")}</select><div class="inline-actions"><button onclick="copyOrder(${Number(o.id)})">نسخ تفاصيل الطلب</button><button class="delete-order" onclick="deleteOrder(${Number(o.id)})">حذف الطلب</button></div></div>`).join("");
 }
 document.getElementById("orderSearch").addEventListener("input",renderOrders);
-async function copyOrder(id){
- const o=ordersCache.find(x=>Number(x.id)===id);if(!o)return;
- const text="طلب #"+o.id+"\nالعميل: "+o.customer_name+"\nالهاتف: "+o.customer_phone+"\nالعنوان: "+o.customer_address+"\nالتفاصيل: "+(o.items||[]).map(x=>x.name+" — "+(x.custom_details?"السعر يحدده المتجر":money(x.price))).join("\n")+"\nالإجمالي: "+money(o.total)+"\nالحالة: "+o.status;
- try{await navigator.clipboard.writeText(text);msg("تم نسخ تفاصيل الطلب")}catch{msg("تعذر النسخ من المتصفح")}
-}
-async function deleteOrder(id){
- if(!confirm("متأكد إنك عايز تحذف الطلب #"+id+"؟"))return;
- const {error}=await db.from("orders").delete().eq("id",id);
- if(error){alert("تعذر حذف الطلب: "+error.message);return}await loadOrders();
-}
-async function updateOrderStatus(id,status){
- const {error}=await db.from("orders").update({status}).eq("id",id);
- if(error){alert("لم يتم تحديث الحالة: "+error.message);return}
- msg("تم تحديث حالة الطلب #"+id);await loadOrders();
-}
+async function copyOrder(id){const o=ordersCache.find(x=>Number(x.id)===id);if(!o)return;const text="طلب #"+o.id+"\nالعميل: "+o.customer_name+"\nالهاتف: "+o.customer_phone+"\nالعنوان: "+o.customer_address+"\nالعطور: "+(o.items||[]).map(x=>x.name+" — "+money(x.price)).join("\n")+"\nالإجمالي: "+money(o.total)+"\nالحالة: "+o.status;try{await navigator.clipboard.writeText(text);msg("تم نسخ تفاصيل الطلب")}catch{msg("تعذر النسخ من المتصفح")}}
+async function deleteOrder(id){if(!confirm("متأكد إنك عايز تحذف الطلب #"+id+"؟"))return;const {error}=await db.from("orders").delete().eq("id",id);if(error){alert("تعذر حذف الطلب: "+error.message);return}await loadOrders()}
+async function updateOrderStatus(id,status){const {error}=await db.from("orders").update({status}).eq("id",id);if(error){alert("لم يتم تحديث الحالة: "+error.message);return}msg("تم تحديث حالة الطلب #"+id);await loadOrders()}
 async function loadStats(){
  if(!isAdminPage||document.getElementById("adminArea").classList.contains("hidden"))return;
- const totalOrders=ordersCache.length,paid=ordersCache.filter(o=>Number(o.total)>0),revenue=paid.reduce((s,o)=>s+Number(o.total||0),0),custom=ordersCache.filter(o=>(o.items||[]).some(i=>i.custom_details)).length;
- document.getElementById("stats").innerHTML=`<div class="stat"><strong>${totalOrders}</strong>كل الطلبات</div><div class="stat"><strong>${ordersCache.filter(o=>o.status==="جديد").length}</strong>طلبات جديدة</div><div class="stat"><strong>${custom}</strong>طلبات مخصصة</div><div class="stat"><strong>${money(revenue)}</strong>إجمالي الطلبات المسعّرة</div><div class="stat"><strong>${products.length}</strong>المنتجات</div>`;
+ const totalOrders=ordersCache.length,revenue=ordersCache.reduce((s,o)=>s+Number(o.total||0),0);
+ document.getElementById("stats").innerHTML=`<div class="stat"><strong>${totalOrders}</strong>كل الطلبات</div><div class="stat"><strong>${ordersCache.filter(o=>o.status==="جديد").length}</strong>طلبات جديدة</div><div class="stat"><strong>${money(revenue)}</strong>إجمالي المبيعات</div><div class="stat"><strong>${products.length}</strong>العطور</div>`;
 }
 async function saveProduct(){
  const name=document.getElementById("productName").value.trim(),price=Number(document.getElementById("productPrice").value),category=document.getElementById("productCategory").value,description=document.getElementById("productDescription").value.trim(),file=document.getElementById("productImage").files[0],featured=document.getElementById("productFeatured").checked;
- if(!name||document.getElementById("productPrice").value===""||!Number.isFinite(price)||price<0||!category){msg("اكتب اسم المنتج والسعر واختار القسم");return}
- let image_url=null;
- if(file){
-  const ext=(file.name.split(".").pop()||"jpg").replace(/[^a-zA-Z0-9]/g,""),path=Date.now()+"-"+Math.random().toString(36).slice(2)+"."+ext;
-  const {error}=await db.storage.from("product-images").upload(path,file,{upsert:false});
-  if(error){msg("مشكلة رفع الصورة: "+error.message);return}
-  image_url=db.storage.from("product-images").getPublicUrl(path).data.publicUrl;
- }
+ if(!name||document.getElementById("productPrice").value===""||!Number.isFinite(price)||price<0||!category){msg("اكتب اسم العطر والسعر واختار النوع");return}
+ let image_url=null;if(file){const ext=(file.name.split(".").pop()||"jpg").replace(/[^a-zA-Z0-9]/g,""),path=Date.now()+"-"+Math.random().toString(36).slice(2)+"."+ext;const {error}=await db.storage.from("product-images").upload(path,file,{upsert:false});if(error){msg("مشكلة رفع الصورة: "+error.message);return}image_url=db.storage.from("product-images").getPublicUrl(path).data.publicUrl}
  const record={name,price,category,description};if(image_url)record.image_url=image_url;
  const result=editingId?await db.from("products").update(record).eq("id",editingId):await db.from("products").insert(record);
- if(result.error){msg("لم يتم حفظ المنتج: "+result.error.message);return}
- const savedId=editingId??null;
- if(savedId!==null){let f=getIdList("lamma_featured").filter(x=>x!==String(savedId));if(featured)f.push(String(savedId));writeStore("lamma_featured",f)}
- else if(featured){
-  const {data}=await db.from("products").select("id").eq("name",name).eq("category",category).order("created_at",{ascending:false}).limit(1).maybeSingle();
-  if(data?.id)writeStore("lamma_featured",[...getIdList("lamma_featured"),String(data.id)]);
- }
- msg(editingId?"تم تعديل المنتج":"تمت إضافة المنتج");resetForm();await loadProducts();
+ if(result.error){msg("لم يتم حفظ العطر: "+result.error.message);return}
+ const savedId=editingId??null;if(savedId!==null){let f=getIdList("waqar_featured").filter(x=>x!==String(savedId));if(featured)f.push(String(savedId));writeStore("waqar_featured",f)}
+ else if(featured){const {data}=await db.from("products").select("id").eq("name",name).eq("category",category).order("created_at",{ascending:false}).limit(1).maybeSingle();if(data?.id)writeStore("waqar_featured",[...getIdList("waqar_featured"),String(data.id)])}
+ msg(editingId?"تم تعديل العطر":"تمت إضافة العطر");resetForm();await loadProducts();
 }
 function showAdminProducts(){
- const a=document.getElementById("adminProducts");if(!a)return;
- if(!products.length){a.innerHTML="<p>لا توجد منتجات</p>";return}
- a.innerHTML=products.map(p=>{
-  const hidden=isHidden(p.id),featured=isFeatured(p.id)||p.category==="LAMMA EXCLUSIVE";
-  return `<div class="admin-item"><strong>${esc(p.name)}</strong> — ${money(p.price)} (${esc(p.category||"")})<br><span class="small">${hidden?"مخفي عن العملاء":"ظاهر للعملاء"}${featured?" • LAMMA EXCLUSIVE":""}</span><br><button onclick="editProduct(${Number(p.id)})">تعديل</button><button class="light-button" onclick="toggleProductHidden(${Number(p.id)})">${hidden?"إظهار المنتج":"إخفاء المنتج"}</button><button class="light-button" onclick="toggleProductFeatured(${Number(p.id)})">${featured?"إلغاء التمييز":"تمييز LAMMA EXCLUSIVE"}</button><button class="delete-order" onclick="deleteProduct(${Number(p.id)})">حذف</button></div>`;
- }).join("");
+ const a=document.getElementById("adminProducts");if(!a)return;if(!products.length){a.innerHTML="<p>لا توجد عطور</p>";return}
+ a.innerHTML=products.map(p=>{const hidden=isHidden(p.id),featured=isFeatured(p.id);return `<div class="admin-item"><strong>${esc(p.name)}</strong> — ${money(p.price)} (${esc(p.category||"")})<br><span class="small">${hidden?"مخفي عن العملاء":"ظاهر للعملاء"}${featured?" • WAQAR EXCLUSIVE":""}</span><br><button onclick="editProduct(${Number(p.id)})">تعديل</button><button class="light-button" onclick="toggleProductHidden(${Number(p.id)})">${hidden?"إظهار العطر":"إخفاء العطر"}</button><button class="light-button" onclick="toggleProductFeatured(${Number(p.id)})">${featured?"إلغاء التمييز":"تمييز WAQAR EXCLUSIVE"}</button><button class="delete-order" onclick="deleteProduct(${Number(p.id)})">حذف</button></div>`}).join("");
 }
-function toggleProductHidden(id){
- let h=getIdList("lamma_hidden"),k=String(id);h=h.includes(k)?h.filter(x=>x!==k):[...h,k];writeStore("lamma_hidden",h);
- showProducts();renderRecent();showAdminProducts();msg(h.includes(k)?"تم إخفاء المنتج على هذا المتصفح":"تم إظهار المنتج على هذا المتصفح");
-}
-function toggleProductFeatured(id){
- let f=getIdList("lamma_featured"),k=String(id);f=f.includes(k)?f.filter(x=>x!==k):[...f,k];writeStore("lamma_featured",f);
- showProducts();renderRecent();showAdminProducts();msg(f.includes(k)?"تم تمييز المنتج":"تم إلغاء تمييز المنتج");
-}
-function editProduct(id){
- const p=products.find(x=>Number(x.id)===id);if(!p)return;
- editingId=id;document.getElementById("productName").value=p.name||"";document.getElementById("productPrice").value=p.price??"";
- document.getElementById("productCategory").value=p.category||"";document.getElementById("productDescription").value=p.description||"";
- document.getElementById("productFeatured").checked=isFeatured(id)||p.category==="LAMMA EXCLUSIVE";
- document.getElementById("formTitle").textContent="تعديل المنتج";document.getElementById("cancelEdit").classList.remove("hidden");
- msg("اترك الصورة فارغة للاحتفاظ بالصورة الحالية");document.getElementById("admin").scrollIntoView({behavior:"smooth"});
-}
-function resetForm(){
- editingId=null;["productName","productPrice","productCategory","productDescription","productImage"].forEach(id=>document.getElementById(id).value="");
- document.getElementById("productFeatured").checked=false;document.getElementById("formTitle").textContent="إضافة منتج جديد";document.getElementById("cancelEdit").classList.add("hidden");
-}
-async function deleteProduct(id){
- if(!confirm("متأكد إنك عايز تحذف المنتج؟"))return;
- const {error}=await db.from("products").delete().eq("id",id);
- if(error){msg("تعذر حذف المنتج: "+error.message);return}
- writeStore("lamma_hidden",getIdList("lamma_hidden").filter(x=>x!==String(id)));
- writeStore("lamma_featured",getIdList("lamma_featured").filter(x=>x!==String(id)));
- writeStore("lamma_recent",getIdList("lamma_recent").filter(x=>x!==String(id)));await loadProducts();
-}
-async function checkSession(){
- const {data}=await db.auth.getSession();
- if(data.session&&isAdminPage){
-  document.getElementById("loginArea").classList.add("hidden");document.getElementById("adminArea").classList.remove("hidden");
-  showAdminProducts();loadOrders();loadStats();
- }
-}
+function toggleProductHidden(id){let h=getIdList("waqar_hidden"),k=String(id);h=h.includes(k)?h.filter(x=>x!==k):[...h,k];writeStore("waqar_hidden",h);showProducts();renderRecent();showAdminProducts();msg(h.includes(k)?"تم إخفاء العطر على هذا المتصفح":"تم إظهار العطر على هذا المتصفح")}
+function toggleProductFeatured(id){let f=getIdList("waqar_featured"),k=String(id);f=f.includes(k)?f.filter(x=>x!==k):[...f,k];writeStore("waqar_featured",f);showProducts();renderRecent();showAdminProducts();msg(f.includes(k)?"تم تمييز العطر":"تم إلغاء تمييز العطر")}
+function editProduct(id){const p=products.find(x=>Number(x.id)===id);if(!p)return;editingId=id;document.getElementById("productName").value=p.name||"";document.getElementById("productPrice").value=p.price??"";document.getElementById("productCategory").value=p.category||"";document.getElementById("productDescription").value=p.description||"";document.getElementById("productFeatured").checked=isFeatured(id);document.getElementById("formTitle").textContent="تعديل العطر";document.getElementById("cancelEdit").classList.remove("hidden");msg("اترك الصورة فارغة للاحتفاظ بالصورة الحالية");document.getElementById("admin").scrollIntoView({behavior:"smooth"})}
+function resetForm(){editingId=null;["productName","productPrice","productCategory","productDescription","productImage"].forEach(id=>document.getElementById(id).value="");document.getElementById("productFeatured").checked=false;document.getElementById("formTitle").textContent="إضافة عطر جديد";document.getElementById("cancelEdit").classList.add("hidden")}
+async function deleteProduct(id){if(!confirm("متأكد إنك عايز تحذف العطر؟"))return;const {error}=await db.from("products").delete().eq("id",id);if(error){msg("تعذر حذف العطر: "+error.message);return}writeStore("waqar_hidden",getIdList("waqar_hidden").filter(x=>x!==String(id)));writeStore("waqar_featured",getIdList("waqar_featured").filter(x=>x!==String(id)));writeStore("waqar_recent",getIdList("waqar_recent").filter(x=>x!==String(id)));await loadProducts()}
+async function checkSession(){const {data}=await db.auth.getSession();if(data.session&&isAdminPage){document.getElementById("loginArea").classList.add("hidden");document.getElementById("adminArea").classList.remove("hidden");showAdminProducts();loadOrders();loadStats()}}
 showCart();loadProducts();checkSession();
 </script>
 </body>
